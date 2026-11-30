@@ -3,11 +3,10 @@
 class Character
 {
 public:
-	//default constructor
-	Character();
+	
 
 	//constructor
-	Character(const std::string _name, const int _health, const int _attackPow, const int _initiative);
+	Character(const std::string _name = "", const int _health = 90, const int _attackPow = 15, const int _initiative = 5);
 
 
 	//getters

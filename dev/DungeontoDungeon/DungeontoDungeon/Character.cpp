@@ -2,7 +2,7 @@
 #include <iostream>
 
 //constructor
-Character::Character(const std::string _name = "", const int _health = 90, const int _attackPow = 15, const int _initiative = 5) :
+Character::Character(const std::string _name, const int _health, const int _attackPow, const int _initiative) :
 	name(_name),
 	health(_health),
 	attackPow(_attackPow),
