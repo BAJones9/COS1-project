@@ -2,7 +2,7 @@
 //
 
 #include <iostream>
-#include <string>
+#include "Character.h"
 
 int main()
 {
@@ -10,6 +10,7 @@ int main()
 
 	bool endloop = false;
 	std::string userInput;
+	Character player;
 
 	while (!endloop)
 	{
@@ -20,7 +21,7 @@ int main()
 		{
 		case 1:
 			std::cout << "1 create player\n";
-			//place for the create player method
+			player.CreateCharacter();
 			break;
 		case 2:
 			std::cout << "2 load player\n";
@@ -33,7 +34,7 @@ int main()
 		case 4:
 			std::cout << "4 exit\n";
 			//place any methods that need to be done before 
-			endloop = true;		//ends loop and exits the program
+			endloop = true;	//ends loop and exits the program
 			break;
 
 

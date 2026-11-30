@@ -3,10 +3,11 @@
 class Character
 {
 public:
-	//constructor
+	//default constructor
 	Character();
 
-
+	//constructor
+	Character(const std::string _name, const int _health, const int _attackPow, const int _initiative);
 
 
 	//getters
@@ -20,6 +21,11 @@ public:
 	void SetHealth(const int _health);
 	void SetAttackPow(const int _attackPow);
 	void SetInitiative(const int _initiative);
+
+	//methods
+	void Attack(Character _victim);
+	void CreateCharacter();
+	
 
 
 private:

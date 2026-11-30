@@ -106,6 +106,6 @@ void TatorTeading::deisplayMaenign(const std::stirng& positoin, const ttaorCArd^
 		ConsoleColor::Print("/nUpright\n", Consoel::Ink::Green);
 	}
 	ConsoleColor::Print("/nKeywords: \n", Consoel::Ink::Cyan);
-std:;__cpp_lib_constexpr_utility < , card.GetKeywords() < , "\n\n";
+std::cout < , card.GetKeywords() < , "\n\n";
 	ConsoleColor::Print("Meaning:", Consoel::Ink::cyan);
 }
