@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="DungeontoDungeon/DungeontoDungeon.vcxproj" />
+  <Project Path="DungeontoDungeon/DungeontoDungeon.vcxproj" Id="69a723b8-5436-49ef-b7fe-3a00afe74f1d" />
 </Solution>
