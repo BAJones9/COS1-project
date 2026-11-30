@@ -143,6 +143,7 @@
     <ClCompile Include="ConsoleColor.cpp" />
     <ClCompile Include="DungeontoDungeon.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="Items.cpp" />
     <ClCompile Include="Player.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -150,6 +151,7 @@
     <ClInclude Include="ConsoleColor.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="Helper.h" />
+    <ClInclude Include="Items.h" />
     <ClInclude Include="Player.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

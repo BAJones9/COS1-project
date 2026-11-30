@@ -24,16 +24,16 @@ List the correct Terminal commands to do the actions listed below. Replace **CMD
 
 **The last bullet provides an example**.
 
-- [ clear ]: Clear the Screen (https://nickjanetakis.com/blog/clear-vs-ctrl-l-in-your-shell)
-- [ pwd]: Print the "Working Directory" (https://builtin.com/software-engineering-perspectives/terminal-commands)
-- [ ls ]: List files and folders (https://builtin.com/software-engineering-perspectives/terminal-commands)
-- [ ls -a]: List files and folders, including invisible files (https://builtin.com/software-engineering-perspectives/terminal-commands)
-- [ CMD ]: List all files and folders, in human readable form
-- [ cd filepath]: Change directory (https://www.ibm.com/docs/en/aix/7.1.0?topic=directories-changing-another-directory-cd-command) (# Changing to another directory (cd command), change version 7.1.0, last updated 2023-03-24)
-- [ cd / ]: Change directory, go to root directory (https://www.ibm.com/docs/en/aix/7.1.0?topic=directories-changing-another-directory-cd-command) (# Changing to another directory (cd command), change version 7.1.0, last updated 2023-03-24)
-- [ cd]: Change directory and go to user home directory (https://builtin.com/software-engineering-perspectives/terminal-commands)
-- [ cd .. ]: Change directory, go up one folder level (https://www.ibm.com/docs/en/aix/7.1.0?topic=directories-changing-another-directory-cd-command) (# Changing to another directory (cd command), change version 7.1.0, last updated 2023-03-24)
-- [ cd .../]: Change directory, go up two folder levels (https://www.ibm.com/docs/en/aix/7.1.0?topic=directories-changing-another-directory-cd-command) (# Changing to another directory (cd command), change version 7.1.0, last updated 2023-03-24)
+- [ cls]: Clear the Screen
+- [ pwd]: Print the "Working Directory"
+- [ ls ]: List files and folders 
+- [ ls -a]: List files and folders, including invisible files 
+- [ ls -lh]: List all files and folders, in human readable form
+- [ cd filepath]: Change directory 
+- [ cd / ]: Change directory, go to root directory 
+- [ cd]: Change directory and go to user home directory
+- [ cd .. ]: Change directory, go up one folder level
+- [ cd .../]: Change directory, go up two folder levels 
 - [ cd C:\Users\Breven\Desktop ]: Change directory to my desktop!
 
 **2. Using Terminal...**
