@@ -15,7 +15,7 @@ public:
 	void SetCombatants(std::vector<Character*> _combatants);
 	
 	//methods
-	std::vector<Character*> TurnOrder();
+	void TurnOrder();
 	static void StartCombat(Combat _combat);
 
 
