@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="demo_tarot/demo_tarot.vcxproj" Id="28f6253e-d75c-419c-aed5-fc86fa113241" />
+</Solution>
