@@ -89,7 +89,7 @@ Most repositories contain a .gitignore file.
 
 Replace the example references below with your own links and recommended resources. It is acceptable to provide multiple links for a single topic and to use material provided to you in this class. You are encouraged to link to your own independent research as well.
 
-[ Research Summary: What resource(s) did you find most helpful this past week and why? ]
+[ I found the site (https://builtin.com/software-engineering-perspectives/terminal-commands) most helpful because it had many of the terminal command in one place that explained what the commands did plainly, and (https://git-scm.com/cheat-sheet) was helpful for similar reasons]
 
 **Terminal Commands**  
 [Site Address](https://nickjanetakis.com/blog/clear-vs-ctrl-l-in-your-shell)
@@ -112,4 +112,4 @@ Replace the example references below with your own links and recommended resourc
 
 **Using .gitignore and Why it's Important**  
 [Site Address](https://www.publicspace.net/blog/ds-store-file-mac/)
-[Site Address]([https://www.someaddress.com/full/url/](https://dev.to/just_ritik/why-a-gitignore-file-is-essential-for-your-projects-4odm))
+[Site Address]([https://dev.to/just_ritik/why-a-gitignore-file-is-essential-for-your-projects-4odm)

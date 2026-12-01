@@ -1,22 +1,4 @@
-# 🚀 Welcome to Project & Portfolio!
 
-This repository will be used to keep track of research and development conducted in this class. Follow the instructions below to get started.
-cos
-### Getting Started
-
-**1.** Review the [About](./docs/01_about/README.md) README and all of the links it provides.
-
-**2.** Review the documentation and [Getting Started](./docs/02_getting_started/README.md) steps in this repository's docs folder.
-
-**3.** Attend the first Live Lecture to see a live setup demo. If you are unable to attend, make sure to watch the archive.
-
-### Next Steps...
-
-After completing the above steps, feel free to begin updating this readme where indicated below. Remember to update this document each week to receive proper credit for the weekly Milestone assignment.
-
-<br>
-
-> ❗️ &nbsp; Now that you have read to this point, go ahead and delete this sentence and everything above it.
 
 <br>
 
@@ -24,11 +6,11 @@ After completing the above steps, feel free to begin updating this readme where 
 
 ### Student First & Last Name
 
-Hello my name is [enter name]. I am a student from [where are you from?]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
+Hello my name is [Breven Jones]. I am a student from [Missouri]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
 
 <br>
 
-## 📢 &nbsp; Weekly Stand Up
+## 📢 Weekly Stand Up
 
 Each week I will summarize my milestone activity and progress by writing a stand-up. A stand-up is meant to be a succinct update on how things are going. Use these prompts as a guide on what to write about:
 
@@ -44,7 +26,10 @@ Each week I will summarize my milestone activity and progress by writing a stand
 
 ### Week 1
 
-Replace this paragraph with your stand up for this week. Use the prompts above to summarize your most recent milestone activity and work.
+o    reflect on progress: I haven’t made as much progress since the mid-week check in as I hoped. I have implemented a few more methods into the character class like the attack method and constructor. I've also created the combat class to facilitate the combat loop that will be central to the game.
+o    stay accountable to your goals: I did not work on my project on Thursday, Friday, or Saturday of last week. So my track for working an hour each day on this project has not been fulfilled. I have implemented the attack method into the character class, but it has not been three days since doing it, so I cannot reflect on the progress yet. I have made sure to not spend more than 1 hour at a time on a single issue. That goal I have succeeded in.
+o    identify challenges early: I’ve had trouble organizing my days to accommodate the workload I have planned. I haven’t been sleeping well lately or have a consistent sleep schedule. This has made time management more difficult
+o    practice communicating your development process: I’ve started with the menu in main, I have largely finished the character class and will be starting on the combat class tomorrow
 
 ### Week 2
 
