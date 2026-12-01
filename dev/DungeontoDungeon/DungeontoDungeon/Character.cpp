@@ -35,7 +35,7 @@ void Character::SetInitiative(const int _initiative)
 }
 
 //methods
-void Character::Attack(Character _victim)	//method is called on the attacker
+void Character::Attack(Character& _victim)	//method is called on the attacker
 {
 	_victim.SetHealth(_victim.Health() - AttackPow());	//subtracts the health of the victim by the amount of the attacker attackPow
 }

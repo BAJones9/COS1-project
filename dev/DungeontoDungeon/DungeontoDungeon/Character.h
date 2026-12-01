@@ -1,4 +1,5 @@
 #include <string>
+//#include "Item.h"
 
 class Character
 {
@@ -22,7 +23,7 @@ public:
 	void SetInitiative(const int _initiative);
 
 	//methods
-	void Attack(Character _victim);
+	void Attack(Character& _victim);
 	void CreateCharacter();
 	
 
