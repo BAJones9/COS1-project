@@ -2,7 +2,7 @@
 //
 
 #include <iostream>
-#include "Character.h"
+#include "Combat.h"
 
 int main()
 {
@@ -19,26 +19,39 @@ int main()
 	Character player;
 	int minChoice = 1;
 	int maxChoice = 4;
+	std::vector<Character*> combatants;
 
 	while (!endloop)
 	{
-		std::cout << "1) Create a player\n2) Load Player\n3) Start playing: Enter the Gauntlet\n4) Exit\n\nPlease type in a number designating the option you would like to choose (" << minChoice << " - " << maxChoice << ")\n";
+		if (player.Name() == "")
+		{
+			std::cout << "Player: Unnamed\n";
+		}
+		else
+		{
+			std::cout << "Player: " << player.Name() << "\n";
+		}
+		std::cout << "1) Create a player\n2) Load Player\n3) Start playing: Enter the Gauntlet\n4) Exit\n\nPlease type in a number designating the option you would like to choose (" << minChoice << " - " << maxChoice << ")\t";
 		std::cin >> userInput;
+		std::cout << "\n";
 
 		switch (stoi(userInput))
 		{
 		case 1:
 			std::cout << "1 create player\n";
-			player.CreateCharacter();
+			player.CreateCharacter(); 
 			break;
 		case 2:
 			std::cout << "2 load player\n";
 			//place for the load player method
 			break;
 		case 3:
+		{
 			std::cout << "3 starting combat in the gaintlet\n";
-			//starts combat method
+			Combat combat1{ combatants, player };	//created here so it is only created when needed
+			combat1.StartCombat();
 			break;
+		}
 		case 4:
 			std::cout << "4 exit\n";
 			//place any methods that need to be done before 

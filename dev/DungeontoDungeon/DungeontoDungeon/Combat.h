@@ -6,7 +6,7 @@ class Combat
 
 public:
 	//constructor
-	Combat();
+	Combat(std::vector<Character*> _combatants, Character player, int playerTurn = 0);
 
 	//getters
 	std::vector<Character*> Combatants();

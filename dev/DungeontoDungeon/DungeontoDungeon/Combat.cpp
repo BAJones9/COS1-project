@@ -1,7 +1,8 @@
 #include "Combat.h"
 #include "Helper.h"
 
-
+Combat::Combat(std::vector<Character*> _combatants, Character _player, int _playerTurn) :
+	combatants(_combatants), player(_player), playerTurn(_playerTurn) {}
 
 std::vector<Character*> Combat::Combatants() { return combatants; }
 Character Combat::Player() const { return player; }
@@ -88,24 +89,30 @@ void Combat::StartCombat()
 	//how to determine if the player is going? mark the player in the combat object somehow
 	while (player.Health() != 0 and combatants.size() != 0 and !playerQuit)		//loop will end if the player is defeated or all enemies are defeated
 	{
-		for (int i = 0; i < (combatants).size(); i++)
+		for (int i = 0; i < ((combatants).size() + 1); i++)
 		{
 			if (i == playerTurn)
 			{
-				std::cout << ATTACK << ") Attack\n" << SAVE_PLAYER << ")Save Player\n" << QUIT << ")Quit"; //using enum in combat menu choices to make it more adaptable later
+				std::cout << ATTACK << ")Attack\n" << SAVE_PLAYER << ")Save Player\n" 
+					<< QUIT << ")Quit\n\nWhat would you like to do? (" 
+					<< menuMin << " - " << menuMax << ")\t"; //using enum in combat menu choices to make it more adaptable later
 				unsigned int userInput = Helper::GetMenuChoice(menuMin, menuMax);
+				std::cout << "\n";
 
 				//need to designate combat option then designate who to target with the combat option
 				switch (userInput)
 				{
 				case 1:	//Attack 
 					//choose attack target then run attack on them
-					std::cout << "Who would you like to target for Attack? (1 - " << combatants.size() << ")";
+					std::cout << "Targets\n";
 					for (int i = 0; i < combatants.size(); i++)			//might be able to use this for loop later for more targeting like heals, spells, items
 					{
 						std::cout << i + 1 << ") " << combatants[i]->Name() << "\n";
 					}
+
+					std::cout << "Who would you like to target for Attack? (1 - " << combatants.size() << ")\t";
 					target = Helper::GetMenuChoice(menuMin, combatants.size()) - 1;
+					std::cout << "\n";
 					player.Attack(*(combatants[target]));
 					break;
 				case SAVE_PLAYER:	//Save Player
@@ -119,7 +126,7 @@ void Combat::StartCombat()
 					break;
 				}
 			}
-			if (i == (combatants).size())
+			if (i >= (combatants).size())
 			{
 				break;
 			}
