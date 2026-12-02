@@ -11,18 +11,21 @@ public:
 	//getters
 	std::vector<Character*> Combatants();
 	Character Player() const;
+	int PlayerTurn() const;
 
 	//setters
 	void SetCombatants(std::vector<Character*> _combatants);
 	void SetPlayer(Character _player);
+	void SetPlayerTurn(int _playerTurn);
 	
 	//methods
 	void TurnOrder();
-	static void StartCombat(Combat& _combat);
+	void StartCombat();
 
 
 private:
 	std::vector<Character*> combatants;
 	Character player;
+	int playerTurn;
 };
 

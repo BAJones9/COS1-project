@@ -3,38 +3,98 @@
 
 std::vector<Character*> Combat::Combatants() { return combatants; }
 Character Combat::Player() const { return player; }
+int Combat::PlayerTurn() const { return playerTurn; }
 
 void Combat::SetPlayer(Character _player) { player = _player; }
 void Combat::SetCombatants(std::vector<Character*> _combatants){	combatants = _combatants;}
+void Combat::SetPlayerTurn(int _playerTurn) { playerTurn = _playerTurn; }
 
 void Combat::TurnOrder()
 {
-	//for only two combatants right now and random hasn't been implemented
-	if (Combatants()[0]->Initiative() < Combatants()[1]->Initiative())
+	bool swap;		//boolean to tell if the sorting is finished
+	int flexSize = Combatants().size();	//size that can be modified so the original size can be used for printing
+	do
 	{
-		Character* tempChar = Combatants()[0];
-		Combatants()[0] = Combatants()[1];
-		Combatants()[1] = tempChar;
+		swap = false;
+		for (int i = 1; i <= flexSize - 1; i++) //cycles through elements of the character* array and moves an element up in the array if the element in front of it is smaller
+		{
+			if ((Combatants())[i - 1]->Initiative() > (Combatants())[i]->Initiative())
+			{//swaps the position of elements in the array and records a swap happened to continue the while loop
+				Character* temp = (Combatants())[i - 1];
+				(Combatants())[i - 1] = (Combatants())[i];
+				(Combatants())[i] = temp;
+				swap = true;
+			}
+		}
+		--flexSize;	//shrinks the for loop iterations so the same two elements aren't compared twice
+	} while (swap); //ends the while loop once no swaps are detected
+
+	//enemy combat order has been arranged
+	//detemrine where the player falls in this
+	bool playerTurnSet = false;	//if the 
+	for (int i = 0; i < Combatants().size(); i++)
+	{
+		if (player.Initiative() > ((Combatants())[i])->Initiative())
+		{
+			playerTurn = i;
+			playerTurnSet = true;
+			break;
+		}
 	}
+	if (!playerTurnSet)
+		playerTurn = Combatants().size();
+
+
+	////for only two combatants right now and random hasn't been implemented
+	//if (Combatants()[0]->Initiative() < Combatants()[1]->Initiative())
+	//{
+	//	Character* tempChar = Combatants()[0];
+	//	Combatants()[0] = Combatants()[1];
+	//	Combatants()[1] = tempChar;
+	//}
 
 }
-void Combat::StartCombat(Combat& _combat)
+void Combat::StartCombat()
 {
 	//userInput
 	//generate enemies
 	Character enemy1{ "Goblin", 50, 10, 5 };
 	Character* enemyptr1 = &enemy1;
-	(_combat.combatants).push_back(enemyptr1);
-	_combat.TurnOrder();
+	(combatants).push_back(enemyptr1);
+	TurnOrder();
 	
 	//engage in combat for each enemy
 	//how to determine if the player is going? mark the player in the combat object somehow
-	unsigned int userInput = Helper::GetMenuChoice(1, 4);
+	while (player.Health() != 0 and combatants.size() != 0)		//loop will end if the player is defeated or all enemies are defeated
+	{
+		for (int i = 0; i < (combatants).size(); i++)
+		{
+			if (i = playerTurn)
+			{
+				std::cout << "Type a number between";
+				unsigned int userInput = Helper::GetMenuChoice(1, 4);
+
+				//need to designate combat option then designate who to target with the combat option
+
+
+			}
+			
+
+		}
+	}
+	
+	
+	
 }
 
 
 /*
 to edit bubblesort
+		static void BubbleSort(combat _combat)	//(pointer to the array and its size).
+	{
+		//Description: Implements the bubble sort algorithm to sort an 
+		//array of integers. It should take the array and its size as 
+		// parameters and sort the array in ascending order.
 		for (int i = 0; i < size; i++)
 		{
 			if (i == 0)
@@ -45,17 +105,17 @@ to edit bubblesort
 		printf("\n");
 
 		bool swap;		//boolean to tell if the sorting is finished
-		int flexSize = size;	//size that can be modified so the original size can be used for printing
+		int flexSize = Combatants().size();	//size that can be modified so the original size can be used for printing
 		do
 		{
 			swap = false;
 			for (int i = 1; i <= flexSize - 1; i++) //cycles through elements of the int array and moves an element up in the array if the element in front of it is smaller
 			{
-				if (arr[i - 1] > arr[i])
+				if ((Combatants())[i - 1].Initiative() > (Combatants())[i].Initiative())
 				{//swaps the position of elements in the array and records a swap happened to continue the while loop
-					int temp = arr[i - 1];
-					arr[i - 1] = arr[i];
-					arr[i] = temp;
+					int temp = (Combatants())[i - 1];
+					(Combatants())[i - 1] = (Combatants())[i];
+					(Combatants())[i] = temp;
 					swap = true;
 				}
 			}
@@ -70,5 +130,6 @@ to edit bubblesort
 				printf(", %i", arr[i]);
 		}
 		printf("\n");
+	}
 
 */
