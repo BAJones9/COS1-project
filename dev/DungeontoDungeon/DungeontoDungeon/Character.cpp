@@ -21,15 +21,15 @@ void Character::SetName(const std::string& _name)
 {
 	name = _name;
 }
-void Character::SetHealth(const int _health)
+void Character::SetHealth(const int& _health)
 {
 	health = _health;
 }
-void Character::SetAttackPow(const int _attackPow)
+void Character::SetAttackPow(const int& _attackPow)
 {
 	attackPow = _attackPow;
 }
-void Character::SetInitiative(const int _initiative)
+void Character::SetInitiative(const int& _initiative)
 {
 	initiative = _initiative;
 }

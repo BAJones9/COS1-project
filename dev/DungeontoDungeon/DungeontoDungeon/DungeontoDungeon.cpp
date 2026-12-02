@@ -11,10 +11,12 @@ int main()
 	bool endloop = false;
 	std::string userInput;
 	Character player;
+	int minChoice = 1;
+	int maxChoice = 4;
 
 	while (!endloop)
 	{
-		std::cout << "1) Create a player\n2) Load Player\n3) Start playing: Enter the Gauntlet\n4) Exit\n\n Which would you like to choose\n";
+		std::cout << "1) Create a player\n2) Load Player\n3) Start playing: Enter the Gauntlet\n4) Exit\n\nPlease type in a number designating the option you would like to choose (" << minChoice << " - " << maxChoice << ")\n";
 		std::cin >> userInput;
 
 		switch (stoi(userInput))

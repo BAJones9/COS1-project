@@ -14,9 +14,9 @@ public:
 	int PlayerTurn() const;
 
 	//setters
-	void SetCombatants(std::vector<Character*> _combatants);
-	void SetPlayer(Character _player);
-	void SetPlayerTurn(int _playerTurn);
+	void SetCombatants(std::vector<Character*>& _combatants);
+	void SetPlayer(Character& _player);
+	void SetPlayerTurn(int& _playerTurn);
 	
 	//methods
 	void TurnOrder();

@@ -18,9 +18,9 @@ public:
 
 	//setters
 	void SetName(const std::string& _name);
-	void SetHealth(const int _health);
-	void SetAttackPow(const int _attackPow);
-	void SetInitiative(const int _initiative);
+	void SetHealth(const int& _health);
+	void SetAttackPow(const int& _attackPow);
+	void SetInitiative(const int& _initiative);
 
 	//methods
 	void Attack(Character& _victim);

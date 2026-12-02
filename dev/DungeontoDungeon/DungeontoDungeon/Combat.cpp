@@ -5,29 +5,39 @@ std::vector<Character*> Combat::Combatants() { return combatants; }
 Character Combat::Player() const { return player; }
 int Combat::PlayerTurn() const { return playerTurn; }
 
-void Combat::SetPlayer(Character _player) { player = _player; }
-void Combat::SetCombatants(std::vector<Character*> _combatants){	combatants = _combatants;}
-void Combat::SetPlayerTurn(int _playerTurn) { playerTurn = _playerTurn; }
+void Combat::SetCombatants(std::vector<Character*>& _combatants) { combatants = _combatants; }
+void Combat::SetPlayer(Character& _player) { player = _player; }
+void Combat::SetPlayerTurn(int& _playerTurn) { playerTurn = _playerTurn; }
+
+enum MenuOptions		//enum created to organize player choices in the startcombat method
+{
+	ATTACK = 1,
+	SAVE_PLAYER,
+	QUIT
+};
 
 void Combat::TurnOrder()
 {
-	bool swap;		//boolean to tell if the sorting is finished
-	int flexSize = Combatants().size();	//size that can be modified so the original size can be used for printing
-	do
+	if (Combatants().size() > 1)
 	{
-		swap = false;
-		for (int i = 1; i <= flexSize - 1; i++) //cycles through elements of the character* array and moves an element up in the array if the element in front of it is smaller
+		bool swap;		//boolean to tell if the sorting is finished
+		int flexSize = Combatants().size();	//size that can be modified so the original size can be used for printing
+		do
 		{
-			if ((Combatants())[i - 1]->Initiative() > (Combatants())[i]->Initiative())
-			{//swaps the position of elements in the array and records a swap happened to continue the while loop
-				Character* temp = (Combatants())[i - 1];
-				(Combatants())[i - 1] = (Combatants())[i];
-				(Combatants())[i] = temp;
-				swap = true;
+			swap = false;
+			for (int i = 1; i <= flexSize - 1; i++) //cycles through elements of the character* array and moves an element up in the array if the element in front of it is smaller
+			{
+				if ((Combatants())[i - 1]->Initiative() > (Combatants())[i]->Initiative())
+				{//swaps the position of elements in the array and records a swap happened to continue the while loop
+					Character* temp = (Combatants())[i - 1];
+					(Combatants())[i - 1] = (Combatants())[i];
+					(Combatants())[i] = temp;
+					swap = true;
+				}
 			}
-		}
-		--flexSize;	//shrinks the for loop iterations so the same two elements aren't compared twice
-	} while (swap); //ends the while loop once no swaps are detected
+			--flexSize;	//shrinks the for loop iterations so the same two elements aren't compared twice
+		} while (swap); //ends the while loop once no swaps are detected
+	}
 
 	//enemy combat order has been arranged
 	//detemrine where the player falls in this
@@ -54,6 +64,11 @@ void Combat::TurnOrder()
 	//}
 
 }
+
+//generate enemies
+//targeting
+
+
 void Combat::StartCombat()
 {
 	//userInput
@@ -62,26 +77,54 @@ void Combat::StartCombat()
 	Character* enemyptr1 = &enemy1;
 	(combatants).push_back(enemyptr1);
 	TurnOrder();
+	bool playerQuit = false;
+	int menuMin = 1;
+	int menuMax = QUIT;
 	
 	//engage in combat for each enemy
 	//how to determine if the player is going? mark the player in the combat object somehow
-	while (player.Health() != 0 and combatants.size() != 0)		//loop will end if the player is defeated or all enemies are defeated
+	while (player.Health() != 0 and combatants.size() != 0 and !playerQuit)		//loop will end if the player is defeated or all enemies are defeated
 	{
 		for (int i = 0; i < (combatants).size(); i++)
 		{
-			if (i = playerTurn)
+			if (i == playerTurn)
 			{
-				std::cout << "Type a number between";
-				unsigned int userInput = Helper::GetMenuChoice(1, 4);
+				std::cout << ATTACK << ") Attack\n" << SAVE_PLAYER << ")Save Player\n" << QUIT << ")Quit"; //using enum in combat menu choices to make it more adaptable later
+				unsigned int userInput = Helper::GetMenuChoice(menuMin, menuMax);
 
 				//need to designate combat option then designate who to target with the combat option
-
-
+				switch (userInput)
+				{
+				case 1:	//Attack 
+					//choose attack target then run attack on them
+					std::cout << "Who would you like to target for Attack? (1 - " << combatants.size() << ")";
+					for (int i = 0; i < combatants.size(); i++)			//might be able to use this for loop later for more targeting like heals, spells, items
+					{
+						std::cout << i + 1 << ") " << combatants[i]->Name() << "\n";
+					}
+					int target = Helper::GetMenuChoice(menuMin, combatants.size()) - 1;
+					player.Attack(*(combatants[target]));
+					break;
+				case SAVE_PLAYER:	//Save Player
+					//saves player
+					break;
+				case QUIT: //quits combat
+					playerQuit = true;
+					break;
+				default:
+					std::cout << "That input was incorrect\n";
+					break;
+				}
 			}
-			
-
+			if (i == (combatants).size())
+			{
+				break;
+			}
+			combatants[i]->Attack(player);//much more decision making to be added later
 		}
 	}
+
+	//put conditions for battle exit here, did player win, did they lose, did they quit?
 	
 	
 	
