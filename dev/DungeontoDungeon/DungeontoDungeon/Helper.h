@@ -4,6 +4,14 @@
 #include <random>
 #include <ctime>
 //#include <string>
+
+/*	//memory leak detection script
+// include memory leak detection ( needs to be at top of main )
+	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+	_CrtSetBreakAlloc(-1); // set block of memory to find memory leak
+	_CrtDumpMemoryLeaks();
+*/
+
 namespace Helper
 {
 	// integerValidation(), printIntegerBinary, Bubbleosrt required

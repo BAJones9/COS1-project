@@ -1,6 +1,8 @@
 #include "Combat.h"
 #include "Helper.h"
 
+
+
 std::vector<Character*> Combat::Combatants() { return combatants; }
 Character Combat::Player() const { return player; }
 int Combat::PlayerTurn() const { return playerTurn; }
@@ -80,6 +82,7 @@ void Combat::StartCombat()
 	bool playerQuit = false;
 	int menuMin = 1;
 	int menuMax = QUIT;
+	int target;
 	
 	//engage in combat for each enemy
 	//how to determine if the player is going? mark the player in the combat object somehow
@@ -102,7 +105,7 @@ void Combat::StartCombat()
 					{
 						std::cout << i + 1 << ") " << combatants[i]->Name() << "\n";
 					}
-					int target = Helper::GetMenuChoice(menuMin, combatants.size()) - 1;
+					target = Helper::GetMenuChoice(menuMin, combatants.size()) - 1;
 					player.Attack(*(combatants[target]));
 					break;
 				case SAVE_PLAYER:	//Save Player
