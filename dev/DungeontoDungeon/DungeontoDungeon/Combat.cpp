@@ -155,6 +155,14 @@ void Combat::StartCombat()
 	{
 		std::cout << "player was defeated\n";
 	}
+	else if (combatants.empty() == true)
+	{
+		std::cout << "You win!! All enemies have been defeated.";
+	}
+	else if (playerQuit)
+	{
+		std::cout << "Quit game";
+	}
 	//put conditions for battle exit here, did player win, did they lose, did they quit?
 	
 	
