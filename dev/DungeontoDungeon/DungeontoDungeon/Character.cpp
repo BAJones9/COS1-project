@@ -39,6 +39,10 @@ void Character::Attack(Character& _victim)	//method is called on the attacker
 {
 	_victim.SetHealth(_victim.Health() - AttackPow());	//subtracts the health of the victim by the amount of the attacker attackPow
 	std::cout << name << " attacked " << _victim.Name() << " for " << AttackPow() << " damage\n";
+	if (_victim.Health() < 0)
+	{
+		_victim.SetHealth(0);
+	}
 }
 
 void Character::CreateCharacter()

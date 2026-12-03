@@ -70,6 +70,20 @@ void Combat::TurnOrder()
 
 //generate enemies
 //targeting
+// multiple targets (for something that hits some but not one or all)
+//check for dead
+
+void Combat::CheckForDead()
+{
+	for (int i = 0; i < combatants.size(); i++)
+	{
+		if (combatants[i]->Health() <= 0)
+		{
+			std::cout << combatants[i]->Name() << " has fallen\n";
+			combatants.erase(combatants.begin() + i);
+		}
+	}
+}
 
 
 void Combat::StartCombat()
@@ -125,15 +139,22 @@ void Combat::StartCombat()
 					std::cout << "That input was incorrect\n";
 					break;
 				}
+				CheckForDead();
 			}
+
+
 			if (i >= (combatants).size())
 			{
 				break;
 			}
 			combatants[i]->Attack(player);//much more decision making to be added later
+			CheckForDead();
 		}
 	}
-
+	if (player.Health() == 0)
+	{
+		std::cout << "player was defeated\n";
+	}
 	//put conditions for battle exit here, did player win, did they lose, did they quit?
 	
 	

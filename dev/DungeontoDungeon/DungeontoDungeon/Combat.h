@@ -20,6 +20,7 @@ public:
 	
 	//methods
 	void TurnOrder();
+	void CheckForDead();
 	void StartCombat();
 
 
