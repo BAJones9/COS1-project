@@ -56,12 +56,21 @@ void Character::CreateCharacter()
 
 void Character::PrintStats(int format)
 {
-	if (format == 1)
+	if (format == 1)	//HP and name line
 	{
 		std::cout << name << "(HP: " << health << ")\n";
 	}
-	else if (format == 2)
+	else if (format == 2)	//HP and name block
 	{
 		std::cout << name << "\nHP: " << health << "\n";
+	}
+	else if (format == 3)	//full stat block
+	{
+		std::cout << name 
+			<< "\nHP: " << health 
+			<< "\n Attack POW: " << attackPow
+			<< "\n Initiative: " << initiative << "\n";
+		//add future added stats if needed
+			
 	}
 }
