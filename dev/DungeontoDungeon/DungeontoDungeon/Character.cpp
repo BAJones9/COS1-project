@@ -53,3 +53,15 @@ void Character::CreateCharacter()
 
 	SetName(userInput);
 }
+
+void Character::PrintStats(int format)
+{
+	if (format == 1)
+	{
+		std::cout << name << "(HP: " << health << ")\n";
+	}
+	else if (format == 2)
+	{
+		std::cout << name << "\nHP: " << health << "\n";
+	}
+}

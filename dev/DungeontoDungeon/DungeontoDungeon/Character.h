@@ -25,6 +25,7 @@ public:
 	//methods
 	void Attack(Character& _victim);
 	void CreateCharacter();
+	void PrintStats(int format);
 	
 
 

@@ -1,14 +1,14 @@
 #include "Combat.h"
 #include "Helper.h"
 
-Combat::Combat(std::vector<Character*> _combatants, Character _player, int _playerTurn) :
+Combat::Combat(std::vector<Character> _combatants, Character _player, int _playerTurn) :
 	combatants(_combatants), player(_player), playerTurn(_playerTurn) {}
 
-std::vector<Character*> Combat::Combatants() { return combatants; }
+std::vector<Character> Combat::Combatants() { return combatants; }
 Character Combat::Player() const { return player; }
 int Combat::PlayerTurn() const { return playerTurn; }
 
-void Combat::SetCombatants(std::vector<Character*>& _combatants) { combatants = _combatants; }
+void Combat::SetCombatants(std::vector<Character>& _combatants) { combatants = _combatants; }
 void Combat::SetPlayer(Character& _player) { player = _player; }
 void Combat::SetPlayerTurn(int& _playerTurn) { playerTurn = _playerTurn; }
 
@@ -30,9 +30,9 @@ void Combat::TurnOrder()
 			swap = false;
 			for (int i = 1; i <= flexSize - 1; i++) //cycles through elements of the character* array and moves an element up in the array if the element in front of it is smaller
 			{
-				if ((Combatants())[i - 1]->Initiative() > (Combatants())[i]->Initiative())
+				if ((Combatants())[i - 1].Initiative() > (Combatants())[i].Initiative())
 				{//swaps the position of elements in the array and records a swap happened to continue the while loop
-					Character* temp = (Combatants())[i - 1];
+					Character temp = (Combatants())[i - 1];
 					(Combatants())[i - 1] = (Combatants())[i];
 					(Combatants())[i] = temp;
 					swap = true;
@@ -47,7 +47,7 @@ void Combat::TurnOrder()
 	bool playerTurnSet = false;	//if the 
 	for (int i = 0; i < Combatants().size(); i++)
 	{
-		if (player.Initiative() > ((Combatants())[i])->Initiative())
+		if (player.Initiative() > ((Combatants())[i]).Initiative())
 		{
 			playerTurn = i;
 			playerTurnSet = true;
@@ -68,18 +68,33 @@ void Combat::TurnOrder()
 
 }
 
-//generate enemies
+//generate enemies (gonna need to change combat class and associated methods)
+void Combat::GenerateEnemies(int foes)
+{
+	std::string foeName;
+	int foeHP = 50;
+	int foeAT = 2;
+	int foeInitiative = 4;
+	for (int i = 0; i < foes; i++)
+	{
+		foeName = "Goblin" + std::to_string(i);
+		combatants.push_back(Character{ foeName, foeHP, foeAT, foeInitiative });
+	}
+}
+
+
 //targeting
 // multiple targets (for something that hits some but not one or all)
-//check for dead
+
+
 
 void Combat::CheckForDead()
 {
 	for (int i = 0; i < combatants.size(); i++)
 	{
-		if (combatants[i]->Health() <= 0)
+		if (combatants[i].Health() <= 0)
 		{
-			std::cout << combatants[i]->Name() << " has fallen\n";
+			std::cout << combatants[i].Name() << " has fallen\n";
 			combatants.erase(combatants.begin() + i);
 		}
 	}
@@ -90,9 +105,10 @@ void Combat::StartCombat()
 {
 	//userInput
 	//generate enemies
-	Character enemy1{ "Goblin", 50, 10, 5 };
-	Character* enemyptr1 = &enemy1;
-	(combatants).push_back(enemyptr1);
+	//Character enemy1{ "Goblin", 50, 10, 5 };
+	////Character enemyptr1 = &enemy1;
+	//(combatants).push_back(enemy1);
+	GenerateEnemies(3);
 	TurnOrder();
 	bool playerQuit = false;
 	int menuMin = 1;
@@ -121,13 +137,13 @@ void Combat::StartCombat()
 					std::cout << "Targets\n";
 					for (int i = 0; i < combatants.size(); i++)			//might be able to use this for loop later for more targeting like heals, spells, items
 					{
-						std::cout << i + 1 << ") " << combatants[i]->Name() << "\n";
+						std::cout << i + 1 << ") " << combatants[i].Name() << "\n";
 					}
 
 					std::cout << "Who would you like to target for Attack? (1 - " << combatants.size() << ")\t";
 					target = Helper::GetMenuChoice(menuMin, combatants.size()) - 1;
 					std::cout << "\n";
-					player.Attack(*(combatants[target]));
+					player.Attack((combatants[target]));
 					break;
 				case SAVE_PLAYER:	//Save Player
 					//saves player
@@ -147,7 +163,7 @@ void Combat::StartCombat()
 			{
 				break;
 			}
-			combatants[i]->Attack(player);//much more decision making to be added later
+			combatants[i].Attack(player);//much more decision making to be added later
 			CheckForDead();
 		}
 	}
