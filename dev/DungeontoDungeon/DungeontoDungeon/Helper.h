@@ -178,18 +178,40 @@ namespace Helper
 	//GetMenuChoice
 	static unsigned int GetMenuChoice(unsigned int _min, unsigned int _max)
 	{
+		std::string userStrInput;
 		unsigned int userInput;
+		bool endLoop = false;
 		
 
 		do
 		{
 			//std::cout << "Which option would you like to select?";
-			std::cin >> userInput;
+			try
+			{
+			std::getline(std::cin, userStrInput);
+			userInput = stoi(userStrInput);
 			if (userInput < _min or userInput > _max)
-				std::cout << "\nThat input was not valid.\nPlease select again ";
-			ClearInputBuffer();
+				std::cout << "\nThat input was not within range of (" << _min << " - " << _max << ")\nPlease select again ";
+			//ClearInputBuffer();
+			if (userInput >= _min and userInput <= _max)
+			{
+				endLoop = true;
+			}
+			}
+			catch (const std::invalid_argument&)
+			{
+				std::cout << "Please type in a number to select in the menu (" << _min << " - " << _max << ")" << "\n";
+			}
+			catch (const std::out_of_range&)
+			{
+				std::cout << "That number is too large for this menu";
+			}
+			catch (...)
+			{
+				std::cout << "Error occured\n";
+			}
 
-		} while (userInput < _min or userInput > _max);
+		} while (!endLoop);
 
 		return userInput;
 	}
