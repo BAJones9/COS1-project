@@ -54,23 +54,25 @@ void Character::CreateCharacter()
 	SetName(userInput);
 }
 
-void Character::PrintStats(int format)
+void Character::PrintStats(const int& format)
 {
-	if (format == 1)	//HP and name line
+	switch (format)
 	{
+	case 1:
 		std::cout << name << "(HP: " << health << ")\n";
-	}
-	else if (format == 2)	//HP and name block
-	{
+		break;
+	case 2:
 		std::cout << name << "\nHP: " << health << "\n\n";
-	}
-	else if (format == 3)	//full stat block
-	{
-		std::cout << name 
-			<< "\nHP: " << health 
+		break;
+	case 3:
+		std::cout << name
+			<< "\nHP: " << health
 			<< "\n Attack POW: " << attackPow
 			<< "\n Initiative: " << initiative << "\n";
-		//add future added stats if needed
-			
+		break;
+	default:
+		std::cout << "format option " << format << " not available\n";
+		break;
 	}
+	
 }

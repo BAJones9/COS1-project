@@ -19,7 +19,7 @@ enum MenuOptions		//enum created to organize player choices in the startcombat m
 	QUIT
 };
 
-void Combat::TurnOrder()
+void Combat::TurnOrder()	//instructor says this will return a copy need to test this with different creatures
 {
 	if (Combatants().size() > 1)
 	{
@@ -84,6 +84,23 @@ void Combat::GenerateEnemies(int foes)
 
 
 //targeting
+int Combat::Targeting() const
+{
+	//choose attack target then run attack on them
+	std::cout << "Targets\n";
+	for (int i = 0; i < combatants.size(); i++)			//might be able to use this for loop later for more targeting like heals, spells, items
+	{
+		std::cout << i + 1 << ") " << combatants[i].Name() << "\n";
+	}
+	int menuMin = 1;
+	int target;
+
+	std::cout << "Who would you like to target? (1 - " << combatants.size() << ")\t";
+	target = Helper::GetMenuChoice(menuMin, combatants.size()) - 1;
+	std::cout << "\n";
+
+	return { target };
+}
 // multiple targets (for something that hits some but not one or all)
 
 
@@ -144,17 +161,7 @@ void Combat::StartCombat()
 				switch (userInput)
 				{
 				case 1:	//Attack 
-					//choose attack target then run attack on them
-					std::cout << "Targets\n";
-					for (int i = 0; i < combatants.size(); i++)			//might be able to use this for loop later for more targeting like heals, spells, items
-					{
-						std::cout << i + 1 << ") " << combatants[i].Name() << "\n";
-					}
-					
-
-					std::cout << "Who would you like to target for Attack? (1 - " << combatants.size() << ")\t";
-					target = Helper::GetMenuChoice(menuMin, combatants.size()) - 1;
-					std::cout << "\n";
+					target = Targeting();
 					player.Attack((combatants[target]));
 					break;
 				case SAVE_PLAYER:	//Save Player

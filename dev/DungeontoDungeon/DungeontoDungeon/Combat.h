@@ -21,6 +21,7 @@ public:
 	//methods
 	void TurnOrder();
 	void GenerateEnemies(int foes);
+	int Targeting() const;
 	void CheckForDead();
 	void StartCombat();
 
