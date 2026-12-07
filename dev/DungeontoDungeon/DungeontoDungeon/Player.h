@@ -3,5 +3,12 @@
 class Player :
     public Character
 {
+public:
+    //constructor
+
+
+
+private:
+
 };
 

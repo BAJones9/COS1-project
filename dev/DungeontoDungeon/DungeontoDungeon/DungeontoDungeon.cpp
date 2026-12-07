@@ -2,45 +2,83 @@
 //
 
 #include <iostream>
-#include "Character.h"
+#include "Combat.h"
 
 int main()
 {
+	// include memory leak detection ( needs to be at top of main )
+	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+	_CrtSetBreakAlloc(-1); // set block of memory to find memory leak
+	_CrtDumpMemoryLeaks();
+
+
 	std::cout << "Welcome to the Gauntlet\n";		//opening text
 
 	bool endloop = false;
 	std::string userInput;
 	Character player;
+	int minChoice = 1;
+	int maxChoice = 4;
+	std::vector<Character> combatants;
 
 	while (!endloop)
 	{
-		std::cout << "1) Create a player\n2) Load Player\n3) Start playing: Enter the Gauntlet\n4) Exit\n\n Which would you like to choose\n";
-		std::cin >> userInput;
-
-		switch (stoi(userInput))
+		if (player.Name() == "")
 		{
-		case 1:
-			std::cout << "1 create player\n";
-			player.CreateCharacter();
-			break;
-		case 2:
-			std::cout << "2 load player\n";
-			//place for the load player method
-			break;
-		case 3:
-			std::cout << "3 starting combat in the gaintlet\n";
-			//starts combat method
-			break;
-		case 4:
-			std::cout << "4 exit\n";
-			//place any methods that need to be done before 
-			endloop = true;	//ends loop and exits the program
-			break;
+			std::cout << "Player: Unnamed\n";
+		}
+		else
+		{
+			std::cout << "Player: " << player.Name() << "\n";
+		}
+		std::cout << "1) Create a player\n2) Load Player\n3) Start playing: Enter the Gauntlet\n4) Exit\n\nPlease type in a number designating the option you would like to choose (" << minChoice << " - " << maxChoice << ")\t";
+		std::getline(std::cin, userInput);
+		std::cout << "\n";
+
+		try
+		{
+			
+			switch (stoi(userInput))
+			{
+			case 1:
+				std::cout << "1 create player\n";
+				player.CreateCharacter();
+				break;
+			case 2:
+				std::cout << "2 load player\n";
+				//place for the load player method
+				break;
+			case 3:
+			{
+				std::cout << "3 starting combat in the gaintlet\n";
+				Combat combat1{ combatants, player };	//created here so it is only created when needed
+				combat1.StartCombat();
+				break;
+			}
+			case 4:
+				std::cout << "4 exit\n";
+				//place any methods that need to be done before 
+				endloop = true;	//ends loop and exits the program
+				break;
 
 
-		default:
-			std::cout << "That input was invalid, please try again.";		//message for invalid input
-			break;
+			default:
+				std::cout << "That number is not out of the option range (" << minChoice << " - " << maxChoice << ")";		//message for invalid input
+				break;
+			}
+			
+		}
+		catch (const std::invalid_argument&)
+		{
+			std::cout << "Please type in a number to select in the menu (" << minChoice << " - " << maxChoice << ")" << "\n";
+		}
+		catch (const std::out_of_range&)
+		{
+			std::cout << "That number is too large for this menu";
+		}
+		catch (...)
+		{
+			std::cout << "Error occured\n";
 		}
 
 

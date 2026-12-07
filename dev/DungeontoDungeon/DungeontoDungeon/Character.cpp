@@ -21,23 +21,28 @@ void Character::SetName(const std::string& _name)
 {
 	name = _name;
 }
-void Character::SetHealth(const int _health)
+void Character::SetHealth(const int& _health)
 {
 	health = _health;
 }
-void Character::SetAttackPow(const int _attackPow)
+void Character::SetAttackPow(const int& _attackPow)
 {
 	attackPow = _attackPow;
 }
-void Character::SetInitiative(const int _initiative)
+void Character::SetInitiative(const int& _initiative)
 {
 	initiative = _initiative;
 }
 
 //methods
-void Character::Attack(Character _victim)	//method is called on the attacker
+void Character::Attack(Character& _victim)	//method is called on the attacker
 {
 	_victim.SetHealth(_victim.Health() - AttackPow());	//subtracts the health of the victim by the amount of the attacker attackPow
+	std::cout << name << " attacked " << _victim.Name() << " for " << AttackPow() << " damage\n";
+	if (_victim.Health() < 0)
+	{
+		_victim.SetHealth(0);
+	}
 }
 
 void Character::CreateCharacter()
@@ -47,4 +52,25 @@ void Character::CreateCharacter()
 	std::cin >> userInput;
 
 	SetName(userInput);
+}
+
+void Character::PrintStats(int format)
+{
+	if (format == 1)	//HP and name line
+	{
+		std::cout << name << "(HP: " << health << ")\n";
+	}
+	else if (format == 2)	//HP and name block
+	{
+		std::cout << name << "\nHP: " << health << "\n";
+	}
+	else if (format == 3)	//full stat block
+	{
+		std::cout << name 
+			<< "\nHP: " << health 
+			<< "\n Attack POW: " << attackPow
+			<< "\n Initiative: " << initiative << "\n";
+		//add future added stats if needed
+			
+	}
 }
