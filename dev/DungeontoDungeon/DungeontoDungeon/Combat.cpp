@@ -75,7 +75,7 @@ void Combat::GenerateEnemies(int foes)
 	int foeHP = 50;
 	int foeAT = 2;
 	int foeInitiative = 4;
-	for (int i = 0; i < foes; i++)
+	for (int i = 1; i < foes + 1; i++) //starts at one and ends at plus one to make sure the enemy names start at one instead of zero and the loop still has the right number of iterations
 	{
 		foeName = "Goblin" + std::to_string(i);
 		combatants.push_back(Character{ foeName, foeHP, foeAT, foeInitiative });
@@ -123,7 +123,18 @@ void Combat::StartCombat()
 		{
 			if (i == playerTurn)
 			{
-				std::cout << ATTACK << ")Attack\n" << SAVE_PLAYER << ")Save Player\n" 
+				std::cout << "\n";
+				player.PrintStats(2);
+				
+				std::cout << "Enemies\n";
+				for (int i = 0; i < combatants.size(); i++)
+				{
+					combatants[i].PrintStats(1);
+				}
+				std::cout << "\n";
+
+				
+				std::cout << "Combat Options\n" << ATTACK << ")Attack\n" << SAVE_PLAYER << ")Save Player\n"
 					<< QUIT << ")Quit\n\nWhat would you like to do? (" 
 					<< menuMin << " - " << menuMax << ")\t"; //using enum in combat menu choices to make it more adaptable later
 				unsigned int userInput = Helper::GetMenuChoice(menuMin, menuMax);
@@ -139,6 +150,7 @@ void Combat::StartCombat()
 					{
 						std::cout << i + 1 << ") " << combatants[i].Name() << "\n";
 					}
+					
 
 					std::cout << "Who would you like to target for Attack? (1 - " << combatants.size() << ")\t";
 					target = Helper::GetMenuChoice(menuMin, combatants.size()) - 1;
@@ -169,16 +181,17 @@ void Combat::StartCombat()
 	}
 	if (player.Health() == 0)
 	{
-		std::cout << "player was defeated\n";
+		std::cout << "\nplayer was defeated\n";
 	}
 	else if (combatants.empty() == true)
 	{
-		std::cout << "You win!! All enemies have been defeated.";
+		std::cout << "\nYou win!! All enemies have been defeated.\n";
 	}
 	else if (playerQuit)
 	{
-		std::cout << "Quit game";
+		std::cout << "\nQuit game\n";
 	}
+	Helper::PauseAndClearConosle();
 	//put conditions for battle exit here, did player win, did they lose, did they quit?
 	
 	

@@ -62,7 +62,7 @@ void Character::PrintStats(int format)
 	}
 	else if (format == 2)	//HP and name block
 	{
-		std::cout << name << "\nHP: " << health << "\n";
+		std::cout << name << "\nHP: " << health << "\n\n";
 	}
 	else if (format == 3)	//full stat block
 	{

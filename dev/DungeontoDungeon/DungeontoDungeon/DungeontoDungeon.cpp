@@ -50,7 +50,7 @@ int main()
 				break;
 			case 3:
 			{
-				std::cout << "3 starting combat in the gaintlet\n";
+				std::cout << "Starting Combat in the Gauntlet\n\n";
 				Combat combat1{ combatants, player };	//created here so it is only created when needed
 				combat1.StartCombat();
 				break;
