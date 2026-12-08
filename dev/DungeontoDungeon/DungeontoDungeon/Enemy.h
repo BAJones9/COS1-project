@@ -4,7 +4,8 @@ class Enemy :
     public Character
 {
 public:
-
+    //constructor
+    Enemy();
 
 
 private:
