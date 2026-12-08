@@ -5,10 +5,18 @@ class Enemy :
 {
 public:
     //constructor
-    Enemy();
+    Enemy(const std::string _name, const int _health, const int _maxHealth,
+        const int _attackPow, const int _initiative, const std::vector<Items*> _inventory, const std::vector<Items*> _lootTable);
+
+    //getters
+    std::vector<Items*> LootTable() const;
+
+
+    //setters
+    void SetLootTable(const std::vector<Items*> _lootTable);
 
 
 private:
-
+    std::vector<Items*> lootTable;
 };
 

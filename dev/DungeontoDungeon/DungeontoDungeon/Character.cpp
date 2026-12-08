@@ -3,7 +3,7 @@
 
 //constructor
 Character::Character(const std::string _name, const int _health, const int _maxHealth,
-	const int _attackPow, const int _initiative, const std::vector<Items> _inventory) :
+	const int _attackPow, const int _initiative, const std::vector<Items*> _inventory) :
 	name(_name),
 	health(_health),
 	maxHealth(_maxHealth),
@@ -18,7 +18,7 @@ int Character::Health() const { return health; }
 int Character::MaxHealth() const { return maxHealth; }
 int Character::AttackPow() const { return attackPow; }
 int Character::Initiative() const { return initiative; }
-std::vector<Items> Character::Inventory() const { return inventory; }
+std::vector<Items*> Character::Inventory() const { return inventory; }
 
 
 //setters
@@ -27,7 +27,7 @@ void Character::SetHealth(const int& _health){	health = _health;}
 void Character::SetMaxHealth(const int& _maxHealth){ maxHealth = _maxHealth;}
 void Character::SetAttackPow(const int& _attackPow){	attackPow = _attackPow;}
 void Character::SetInitiative(const int& _initiative){	initiative = _initiative;}
-void Character::SetInventory(const std::vector<Items> _inventory) { inventory = _inventory; }
+void Character::SetInventory(const std::vector<Items*> _inventory) { inventory = _inventory; }
 
 //methods
 void Character::Attack(Character& _victim)	//method is called on the attacker
