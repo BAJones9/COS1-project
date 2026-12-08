@@ -41,7 +41,7 @@ int main()
 			switch (stoi(userInput))
 			{
 			case 1:
-				std::cout << "1 create player\n";
+				//std::cout << "1 create player\n";
 				player.CreateCharacter();
 				break;
 			case 2:
@@ -63,22 +63,24 @@ int main()
 
 
 			default:
-				std::cout << "That number is not out of the option range (" << minChoice << " - " << maxChoice << ")";		//message for invalid input
+				std::cout << "That number is not out of the option range (" << minChoice << " - " << maxChoice << ")\n";		//message for invalid input
 				break;
 			}
 			
 		}
 		catch (const std::invalid_argument&)
 		{
-			std::cout << "Please type in a number to select in the menu (" << minChoice << " - " << maxChoice << ")" << "\n";
+			if (userInput == "\n")
+				std::cout << "found error";
+			std::cout << "Please# type in a number between " << minChoice << " and " << maxChoice << "\n";
 		}
 		catch (const std::out_of_range&)
 		{
-			std::cout << "That number is too large for this menu";
+			std::cout << "That## number is too large for this menu";
 		}
 		catch (...)
 		{
-			std::cout << "Error occured\n";
+			std::cout << "Error### occured\n";
 		}
 
 

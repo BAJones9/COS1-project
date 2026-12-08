@@ -96,7 +96,7 @@ int Combat::Targeting() const
 	int target;
 
 	std::cout << "Who would you like to target? (1 - " << combatants.size() << ")\t";
-	target = Helper::GetMenuChoice(menuMin, combatants.size()) - 1;
+	target = Helper::GetMenuChoice(menuMin, combatants.size()) - 1;		//minus one to account for the vector index starting at 0
 	std::cout << "\n";
 
 	return { target };
@@ -113,6 +113,11 @@ void Combat::CheckForDead()
 		{
 			std::cout << combatants[i].Name() << " has fallen\n";
 			combatants.erase(combatants.begin() + i);
+			if (playerTurn != 0)
+			{
+				int newTurn = playerTurn - 1;
+				SetPlayerTurn(newTurn);
+			}
 		}
 	}
 }

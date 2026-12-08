@@ -49,11 +49,11 @@ void Character::Heal(Character& _recipient, int _hp)
 
 void Character::CreateCharacter()
 {
-	std::cout << "What would you like to name your fighter?\n";
-	std::string userInput;
-	std::cin >> userInput;
+	std::cout << "What would you like to name your fighter?\t";
+	std::string userInput1;
+	std::cin >> userInput1;
 
-	SetName(userInput);
+	SetName(userInput1);
 }
 
 void Character::PrintStats(const int& format)

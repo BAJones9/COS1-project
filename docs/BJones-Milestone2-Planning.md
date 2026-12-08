@@ -123,7 +123,7 @@ List the tasks you plan to create as GitHub Issues:
   
 - [ ]   help method to further explain menu navigation and input to menus
 - [x]   put error handling in the combat menu, main menu, and targeting menu
-- [ ]   create the items class
+- [x]   create the items class
 - [x]   create the print stats method
   
 ---
