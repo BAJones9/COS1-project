@@ -24,8 +24,10 @@ public:
 
 	//methods
 	void Attack(Character& _victim);
+	void Heal(Character& _recipient, int _hp);
 	void CreateCharacter();
 	void PrintStats(const int& format);
+	
 	
 
 
@@ -34,5 +36,5 @@ private:
 	int health;
 	int attackPow;
 	int initiative;
-	//std::vector<Item> Inventory
+	//std::vector<Items> Inventory
 };

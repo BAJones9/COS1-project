@@ -45,6 +45,13 @@ void Character::Attack(Character& _victim)	//method is called on the attacker
 	}
 }
 
+void Character::Heal(Character& _recipient, int _hp)
+{
+	_recipient.SetHealth(_recipient.Health() + _hp);
+	std::cout << name << " healed for " << _hp << " HP\n";
+
+}
+
 void Character::CreateCharacter()
 {
 	std::cout << "What would you like to name your fighter?\n";
