@@ -10,7 +10,7 @@ public:
 
 	//constructor
 	Character(const std::string _name = "Nameless Hero", const int _health = 90, const int _maxHealth = 90,
-		const int _attackPow = 15, const int _initiative = 5, const std::vector<Items*> _inventory = {});
+		const int _attackPow = 30, const int _initiative = 5, const std::vector<Items*> _inventory = {});		//need to rule of three since there's a member variables that's a pointer
 
 
 	//getters

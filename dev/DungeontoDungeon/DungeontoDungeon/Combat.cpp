@@ -21,26 +21,27 @@ enum MenuOptions		//enum created to organize player choices in the startcombat m
 
 void Combat::TurnOrder()	//instructor says this will return a copy need to test this with different creatures
 {
-	if (Combatants().size() > 1)
+	if (combatants.size() > 1)
 	{
 		bool swap;		//boolean to tell if the sorting is finished
-		int flexSize = Combatants().size();	//size that can be modified so the original size can be used for printing
+		int flexSize = combatants.size();	//size that can be modified so the original size can be used for printing
 		do
 		{
 			swap = false;
 			for (int i = 1; i <= flexSize - 1; i++) //cycles through elements of the character* array and moves an element up in the array if the element in front of it is smaller
 			{
-				if ((Combatants())[i - 1].Initiative() > (Combatants())[i].Initiative())
+				if ((combatants)[i - 1].Initiative() > (combatants)[i].Initiative())
 				{//swaps the position of elements in the array and records a swap happened to continue the while loop
-					Character temp = (Combatants())[i - 1];
-					(Combatants())[i - 1] = (Combatants())[i];
-					(Combatants())[i] = temp;
+					Character temp = (combatants)[i - 1];
+					(combatants)[i - 1] = (combatants)[i];
+					(combatants)[i] = temp;
 					swap = true;
 				}
 			}
 			--flexSize;	//shrinks the for loop iterations so the same two elements aren't compared twice
 		} while (swap); //ends the while loop once no swaps are detected
 	}
+	//SetCombatants(combatants);
 
 	//enemy combat order has been arranged
 	//detemrine where the player falls in this
@@ -73,12 +74,13 @@ void Combat::GenerateEnemies(int foes)
 {
 	std::string foeName;
 	int foeHP = 50;
-	int foeAT = 2;
+	int foeMaxHP = 50;
+	int foeAT = 8;
 	int foeInitiative = 4;
 	for (int i = 1; i < foes + 1; i++) //starts at one and ends at plus one to make sure the enemy names start at one instead of zero and the loop still has the right number of iterations
 	{
 		foeName = "Goblin" + std::to_string(i);
-		combatants.push_back(Character{ foeName, foeHP, foeAT, foeInitiative });
+		combatants.push_back(Character{ foeName, foeHP, foeMaxHP, foeAT, foeInitiative });
 	}
 }
 
@@ -183,7 +185,7 @@ void Combat::StartCombat()
 			}
 
 
-			if (i >= (combatants).size())
+			if (i >= (combatants).size() or player.Health() == 0 or combatants.size() == 0 or playerQuit)
 			{
 				break;
 			}

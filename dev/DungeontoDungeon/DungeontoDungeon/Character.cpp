@@ -45,15 +45,23 @@ void Character::Heal(Character& _recipient, int _hp)
 	_recipient.SetHealth(_recipient.Health() + _hp);
 	std::cout << name << " healed for " << _hp << " HP\n";
 
+	if (_recipient.Health() > _recipient.MaxHealth())
+	{
+		_recipient.SetHealth(_recipient.MaxHealth());
+	}
 }
 
 void Character::CreateCharacter()
 {
 	std::cout << "What would you like to name your fighter?\t";
 	std::string userInput1;
-	std::cin >> userInput1;
+	getline(std::cin, userInput1);
 
-	SetName(userInput1);
+	
+	if (userInput1 == "")
+		SetName("Nameless Hero");
+	else
+		SetName(userInput1);
 }
 
 void Character::PrintStats(const int& format)
