@@ -64,7 +64,7 @@ void Character::CreateCharacter()
 		SetName(userInput1);
 }
 
-void Character::PrintStats(const int& format)
+void Character::PrintStats(const int& format)		//prints character stats in different formats depending on the integer typed in
 {
 	switch (format)
 	{
