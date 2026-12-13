@@ -12,6 +12,10 @@ public:
 	Character(const std::string _name = "Nameless Hero", const int _health = 90, const int _maxHealth = 90,
 		const int _attackPow = 30, const int _initiative = 5, const std::vector<Items*> _inventory = {});		//need to rule of three since there's a member variables that's a pointer
 
+	//rule of 3
+	Character(const Character& other);
+	const Character& operator=(const Character& other);
+	~Character();
 
 	//getters
 	std::string Name() const;
@@ -34,6 +38,8 @@ public:
 	void Heal(Character& _recipient, int _hp);
 	void CreateCharacter();
 	void PrintStats(const int& format);
+	void PrintInventory();
+	void UseItem(Items* useItem);
 	
 	
 

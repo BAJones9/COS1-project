@@ -22,6 +22,7 @@ enum MenuOptions		//enum created to organize player choices in the startcombat m
 {
 	START_MENU = 0,	//starts the menu so I can referense this for the beginning of the menu plus 1
 	ATTACK = 1,
+	INVENTORY,
 	SAVE_PLAYER,
 	QUIT
 };
@@ -147,7 +148,7 @@ void Combat::CombatMenu()
 	
 	PrintPlayerAndEnemies();
 
-	std::cout << "Combat Options\n" << ATTACK << ")Attack\n" << SAVE_PLAYER << ")Save Player\n"
+	std::cout << "Combat Options\n" << ATTACK << ")Attack\n" << INVENTORY << ")Inventory\n" << SAVE_PLAYER << ")Save Player\n"
 		<< QUIT << ")Quit\n\nWhat would you like to do? ("
 		<< menuMin << " - " << menuMax << ")\t"; //using enum in combat menu choices to make it more adaptable later
 	unsigned int userInput = Helper::GetMenuChoice(menuMin, menuMax);
@@ -156,12 +157,16 @@ void Combat::CombatMenu()
 	//need to designate combat option then designate who to target with the combat option
 	switch (userInput)
 	{
-	case 1:	//Attack 
+	case ATTACK:	//Attack
 		target = Targeting();
 		player.Attack((combatants[target]));
 		break;
+	case INVENTORY:
+		player.PrintInventory();
+		break;
 	case SAVE_PLAYER:	//Save Player
 		//saves player
+		std::cout << "save player\n";
 		break;
 	case QUIT: //quits combat
 		SetPlayerQuit(true);
@@ -197,7 +202,6 @@ void Combat::StartCombat()
 	GenerateEnemies(3);
 	TurnOrder();
 	SetPlayerQuit(false);
-	
 	//engage in combat for each enemy
 	//how to determine if the player is going? mark the player in the combat object somehow
 	while (player.Health() != 0 and combatants.size() != 0 and !playerQuit)		//loop will end if the player is defeated or all enemies are defeated
@@ -209,7 +213,6 @@ void Combat::StartCombat()
 				CombatMenu();
 			}
 
-
 			if (i >= (combatants).size() or player.Health() == 0 or combatants.size() == 0 or playerQuit)
 			{
 				break;
@@ -219,6 +222,4 @@ void Combat::StartCombat()
 		}
 	}
 	EndGameMessage();	//prints a different endgame message based on what caused the quit
-
-	
 }

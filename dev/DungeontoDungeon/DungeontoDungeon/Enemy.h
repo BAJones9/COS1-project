@@ -15,6 +15,9 @@ public:
     //setters
     void SetLootTable(const std::vector<Items*> _lootTable);
 
+    //methods
+    void LootDrop(Character& _player);
+
 
 private:
     std::vector<Items*> lootTable;

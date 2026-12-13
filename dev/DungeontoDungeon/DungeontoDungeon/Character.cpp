@@ -12,6 +12,53 @@ Character::Character(const std::string _name, const int _health, const int _maxH
 	inventory(_inventory)
 {}
 
+//rule of 3
+//copy constructor
+
+Character::Character(const Character& other)
+{
+	*this = other;
+}
+//assignment operator
+const Character& Character::operator=(const Character& other)
+{
+	if (this != &other)
+	{
+		name = other.name;	
+		health = other.health;			
+		maxHealth = other.maxHealth;
+		attackPow = other.attackPow;
+		initiative = other.initiative;
+		maxHealth = other.maxHealth;
+
+		if ((other.Inventory()).size() < inventory.size())
+		{
+			for (int i = (other.Inventory()).size(); i < inventory.size(); i++)
+			{
+				delete inventory[i];
+				inventory[i] = nullptr;
+			}
+		}
+
+		for (int i = 0; i < (other.Inventory()).size(); i++)
+		{
+			inventory.resize((other.Inventory()).size());
+			*inventory[i] = *other.inventory[i];
+		}
+	}
+	return *this;
+}
+//destructor
+Character::~Character()
+{
+	for (int i = 0; i < inventory.size(); i++)
+	{
+		delete inventory[i];
+		inventory[i] = nullptr;
+	}
+	inventory.clear();
+}
+
 //getters
 std::string Character::Name() const { return name; }
 int Character::Health() const { return health; }
@@ -85,4 +132,25 @@ void Character::PrintStats(const int& format)		//prints character stats in diffe
 		break;
 	}
 	
+}
+
+void Character::PrintInventory()
+{
+	if (inventory.empty())
+	{
+		std::cout << name << "'s inventory is empty\n";
+	}
+	else
+	{
+		std::cout << name << "'s inventory\n";
+		for (int i = 0; i < inventory.size(); i++)
+		{
+			std::cout << (i + 1) << ") " << inventory[i]->ItemName() << "\n";
+		}
+	}
+}
+
+void Character::UseItem(Items* useItem)
+{
+
 }
