@@ -7,6 +7,42 @@ Enemy::Enemy(const std::string _name, const int _health, const int _maxHealth,
     lootTable(_lootTable)
 { }
 
+//rule of 3 methods
+Enemy::Enemy(const Enemy& other)
+{
+    *this = other;
+}
+const Enemy& Enemy::operator=(const Enemy& other)
+{
+	if (this != &other)
+	{
+		if ((other.Inventory()).size() < lootTable.size())
+		{
+			for (int i = (other.Inventory()).size(); i < lootTable.size(); i++)
+			{
+				delete lootTable[i];
+				lootTable[i] = nullptr;
+			}
+		}
+
+		for (int i = 0; i < (other.LootTable()).size(); i++)
+		{
+			lootTable.resize((other.LootTable()).size());
+			*lootTable[i] = *other.lootTable[i];
+		}
+	}
+	return *this;
+}
+Enemy::~Enemy()
+{
+    for (int i = 0; i < lootTable.size(); i++)
+    {
+        delete lootTable[i];
+        lootTable[i] = nullptr;
+    }
+    lootTable.clear();
+}
+
 //getters
 std::vector<Items*> Enemy::LootTable() const { return lootTable; }
 

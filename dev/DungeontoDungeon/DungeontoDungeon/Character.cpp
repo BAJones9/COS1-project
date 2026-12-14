@@ -14,7 +14,6 @@ Character::Character(const std::string _name, const int _health, const int _maxH
 
 //rule of 3
 //copy constructor
-
 Character::Character(const Character& other)
 {
 	*this = other;
