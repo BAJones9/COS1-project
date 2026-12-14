@@ -16,9 +16,31 @@ const Enemy& Enemy::operator=(const Enemy& other)
 {
 	if (this != &other)
 	{
-		if ((other.Inventory()).size() < lootTable.size())
+		SetName(other.Name());
+		SetHealth(other.Health());
+		SetMaxHealth(other.MaxHealth());
+		SetAttackPow(other.MaxHealth());
+		SetInitiative(other.Initiative());
+		
+
+		//if ((other.Inventory()).size() < (Inventory()).size())
+		//{
+		//	for (int i = (other.Inventory()).size(); i < (Inventory()).size(); i++)
+		//	{
+		//		delete inventory[i];
+		//		inventory[i] = nullptr;
+		//	}
+		//}
+
+		//for (int i = 0; i < (other.Inventory()).size(); i++)
+		//{
+		//	inventory.resize((other.Inventory()).size());
+		//	*inventory[i] = *other.inventory[i];
+		//}
+
+		if ((other.LootTable()).size() < lootTable.size())
 		{
-			for (int i = (other.Inventory()).size(); i < lootTable.size(); i++)
+			for (int i = (other.LootTable()).size(); i < lootTable.size(); i++)
 			{
 				delete lootTable[i];
 				lootTable[i] = nullptr;

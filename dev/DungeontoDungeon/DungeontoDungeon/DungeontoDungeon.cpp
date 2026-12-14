@@ -20,7 +20,7 @@ int main()
 	Character player;
 	int minChoice = 1;
 	int maxChoice = 4;
-	std::vector<Character> combatants;
+	std::vector<Enemy> combatants;
 	int choice;
 
 	while (!endloop)

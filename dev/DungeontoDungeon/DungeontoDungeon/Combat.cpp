@@ -2,17 +2,17 @@
 #include "Helper.h"
 
 //constructor
-Combat::Combat(std::vector<Character> _combatants, Character _player, int _playerTurn, bool _playerQuit) :
+Combat::Combat(std::vector<Enemy> _combatants, Character _player, int _playerTurn, bool _playerQuit) :
 	combatants(_combatants), player(_player), playerTurn(_playerTurn), playerQuit(_playerQuit){}
 
 //getters
-std::vector<Character> Combat::Combatants() { return combatants; }
+std::vector<Enemy> Combat::Combatants() { return combatants; }
 Character Combat::Player() const { return player; }
 int Combat::PlayerTurn() const { return playerTurn; }
 bool Combat::PlayerQuit() const { return playerQuit; }
 
 //setters
-void Combat::SetCombatants(std::vector<Character>& _combatants) { combatants = _combatants; }
+void Combat::SetCombatants(std::vector<Enemy>& _combatants) { combatants = _combatants; }
 void Combat::SetPlayer(Character& _player) { player = _player; }
 void Combat::SetPlayerTurn(int& _playerTurn) { playerTurn = _playerTurn; }
 void Combat::SetPlayerQuit(bool _playerQuit) { playerQuit = _playerQuit; }
@@ -40,7 +40,7 @@ void Combat::TurnOrder()	//instructor says this will return a copy need to test 
 			{
 				if ((combatants)[i - 1].Initiative() > (combatants)[i].Initiative())
 				{//swaps the position of elements in the array and records a swap happened to continue the while loop
-					Character temp = (combatants)[i - 1];
+					Enemy temp = (combatants)[i - 1];
 					(combatants)[i - 1] = (combatants)[i];
 					(combatants)[i] = temp;
 					swap = true;
@@ -81,7 +81,7 @@ void Combat::GenerateEnemies(int foes)
 	for (int i = 1; i < foes + 1; i++) //starts at one and ends at plus one to make sure the enemy names start at one instead of zero and the loop still has the right number of iterations
 	{
 		foeName = "Goblin" + std::to_string(i);
-		combatants.push_back(Character{ foeName, foeHP, foeMaxHP, foeAT, foeInitiative });
+		combatants.push_back(Enemy{ foeName, foeHP, foeMaxHP, foeAT, foeInitiative,{} });
 	}
 }
 
