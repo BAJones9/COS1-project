@@ -22,6 +22,8 @@ const Enemy& Enemy::operator=(const Enemy& other)
 		SetAttackPow(other.MaxHealth());
 		SetInitiative(other.Initiative());
 		
+		// Can I use the Character constructor to make parts of this easier?
+
 
 		//if ((other.Inventory()).size() < (Inventory()).size())
 		//{
@@ -80,8 +82,8 @@ void Enemy::LootDrop(Character& _player)
 
         int ItemDrop = Helper::RandomNumberGenerator(0, bagSize);
 
-        (_player.Inventory()).push_back((this->Inventory())[ItemDrop]);
-
-
-    }
+		std::vector<Items*> temp = _player.Inventory();
+		(temp).push_back((this->Inventory())[ItemDrop]);
+		_player.SetInventory(temp);
+	}
 }
