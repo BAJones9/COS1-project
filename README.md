@@ -37,7 +37,7 @@ Overview: This past week I changed the combat class member variable to vector of
 
 ### Week 3
 
-Stay tuned, this stand up is coming soon...
+o Overview: I changed the check for dead method to adjust the player turn after removing an enemy from the combat object. Corrected TurnOrder method to actually alter the combat object instead of a copy. I also created a print inventory method and the rule of 3 method for the character class o Improvements: I split the start combat method into four different methods to split responsibilities. The turnOrder method actually alters the combatants member of the combat object, and I split the method into tow methods, one determines combatant order and the other determines the player’s turn. I created a print inventory method and made the rule of 3 methods for the character class. I also added the playerquit (bool) member variable to the combat class that can trigger the game loop ends. o Challenges: I had trouble working with a vector of pointers. I had to refer back to SPR materials to understand how to make the rule of three methods with a member variable that was a vector of pointers. o Feedback: I was encouraged to make the gauntlet class to facilitate multiple combats and to only split the print methods for character and items classes if they differ significantly. I also received confirmation from multiple people that making the inventory member variable of character class a vector of item pointer was an option that would help me later. o Next Steps : My next steps are to make method to use items and create the gauntlet class to host multiple combats in order.
 
 ### Week 4
 
