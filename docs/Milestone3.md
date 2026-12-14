@@ -1,7 +1,7 @@
-Features added: I have filled out the enemy class including constructor, getter, setter, and the loottable member variable (vector of Items object pointers). I added the rule of 3 methods and the print inventory method to the Character class. Filled the Items class with the constructor, member variables, getters, and setters. I also corrected the TurnOrder method so it alters the combat member variable itself rather than a copy.
+Features added: I have filled out the enemy class including constructor, getter, setter, and the loottable member variable (vector of Items object pointers). I added the rule of 3 methods and the print inventory method to the Character class and the Enemy class (having trouble handling the inventory member variable for the assignment operator). Filled the Items class with the constructor, member variables, getters, and setters. I also corrected the TurnOrder method so it alters the combat member variable itself rather than a copy.
 
 
-Updates to your system Design: I made the inventory member variable of the character class the and loottable member variable of the Enemy class vectors of Item object pointers to allow flexibility later in development. Inventory could have objects with the base class of Items. things like weapons, armor, and potions.
+Updates to your system Design: I made the inventory member variable of the character class the and lootTable member variable of the Enemy class vectors of Item object pointers to allow flexibility later in development. Inventory could have objects with the base class of Items. things like weapons, armor, and potions.
 
 
 Refactoring improvements: I took the section of the TurnOrder method and that determined the player's turn and made it its own method and ran it inside the larger TurnOrder method that determines the order of the enemy. I also took sections of the start combat method and made the CombatMenu method, PrintEnemiesandPlayer method, and the EndGameMessage method. 
