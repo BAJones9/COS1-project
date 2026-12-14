@@ -188,10 +188,16 @@ namespace Helper
 			//std::cout << "Which option would you like to select?";
 			try
 			{
+			std::size_t processedCharacters = 0;
 			std::getline(std::cin, userStrInput);
-			userInput = stoi(userStrInput);
+			userInput = stoi(userStrInput, &processedCharacters);
+			if (processedCharacters != userStrInput.length())
+			{
+				std::cout << "Please enter numbers only (" << _min << " - " << _max << ")\n";
+				continue;
+			}
 			if (userInput < _min or userInput > _max)
-				std::cout << "\nThat input was not within range of (" << _min << " - " << _max << ")\nPlease select again ";
+				std::cout << "That input was not within range of (" << _min << " - " << _max << "), Please select again ";
 			//ClearInputBuffer();
 			if (userInput >= _min and userInput <= _max)
 			{
@@ -200,16 +206,17 @@ namespace Helper
 			}
 			catch (const std::invalid_argument&)
 			{
-				std::cout << "Please type in a number to select in the menu (" << _min << " - " << _max << ")" << "\n";
+				std::cout << "Please type in a number to select in the menu (" << _min << " - " << _max << ")\t";
 			}
 			catch (const std::out_of_range&)
 			{
-				std::cout << "That number is too large for this menu";
+				std::cout << "That number is too large for this menu. Please select again (" << _min << " - " << _max << ")\t";
 			}
 			catch (...)
 			{
 				std::cout << "Error occured\n";
 			}
+			
 
 		} while (!endLoop);
 

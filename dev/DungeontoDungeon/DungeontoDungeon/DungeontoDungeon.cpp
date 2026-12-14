@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include "Combat.h"
+#include "Helper.h"
 
 int main()
 {
@@ -19,29 +20,24 @@ int main()
 	Character player;
 	int minChoice = 1;
 	int maxChoice = 4;
-	std::vector<Character> combatants;
+	std::vector<Enemy> combatants;
+	int choice;
 
 	while (!endloop)
 	{
-		if (player.Name() == "")
-		{
-			std::cout << "Player: Unnamed\n";
-		}
-		else
-		{
-			std::cout << "Player: " << player.Name() << "\n";
-		}
+		std::cout << "Player: " << player.Name() << "\n";
 		std::cout << "1) Create a player\n2) Load Player\n3) Start playing: Enter the Gauntlet\n4) Exit\n\nPlease type in a number designating the option you would like to choose (" << minChoice << " - " << maxChoice << ")\t";
-		std::getline(std::cin, userInput);
+		//std::getline(std::cin, userInput);
+		choice = Helper::GetMenuChoice(minChoice, maxChoice);
 		std::cout << "\n";
 
-		try
-		{
+		//try
+		//{
 			
-			switch (stoi(userInput))
+			switch (choice)
 			{
 			case 1:
-				std::cout << "1 create player\n";
+				//std::cout << "1 create player\n";
 				player.CreateCharacter();
 				break;
 			case 2:
@@ -50,7 +46,7 @@ int main()
 				break;
 			case 3:
 			{
-				std::cout << "3 starting combat in the gaintlet\n";
+				std::cout << "Starting Combat in the Gauntlet\n\n";
 				Combat combat1{ combatants, player };	//created here so it is only created when needed
 				combat1.StartCombat();
 				break;
@@ -63,23 +59,24 @@ int main()
 
 
 			default:
-				std::cout << "That number is not out of the option range (" << minChoice << " - " << maxChoice << ")";		//message for invalid input
+				std::cout << "That number is not out of the option range (" << minChoice << " - " << maxChoice << ")\n";		//message for invalid input
 				break;
 			}
+			std::cout << "\n";
 			
-		}
-		catch (const std::invalid_argument&)
-		{
-			std::cout << "Please type in a number to select in the menu (" << minChoice << " - " << maxChoice << ")" << "\n";
-		}
-		catch (const std::out_of_range&)
-		{
-			std::cout << "That number is too large for this menu";
-		}
-		catch (...)
-		{
-			std::cout << "Error occured\n";
-		}
+		//}
+		//catch (const std::invalid_argument&)
+		//{
+		//	std::cout << "Please type in a number between " << minChoice << " and " << maxChoice << "\n";
+		//}
+		//catch (const std::out_of_range&)
+		//{
+		//	std::cout << "That number is too large for this menu";
+		//}
+		//catch (...)
+		//{
+		//	std::cout << "Error occured\n";
+		//}
 
 
 
