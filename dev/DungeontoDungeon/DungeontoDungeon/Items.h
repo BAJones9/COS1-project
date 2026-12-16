@@ -6,7 +6,7 @@ class Items
 {
 public:
 	//constructor
-	Items(const std::string _itemName, const std::string _description, const int _uses);	
+	Items(const std::string _itemName, const std::string _description, const int _uses);
 
 	//getters
 	std::string ItemName() const;

@@ -19,26 +19,28 @@ const Enemy& Enemy::operator=(const Enemy& other)
 		SetName(other.Name());
 		SetHealth(other.Health());
 		SetMaxHealth(other.MaxHealth());
-		SetAttackPow(other.MaxHealth());
+		SetAttackPow(other.AttackPow());
 		SetInitiative(other.Initiative());
 		
 		// Can I use the Character constructor to make parts of this easier?
+		std::vector<Items*> tempInventory = Inventory();
 
+		if ((other.Inventory()).size() < (Inventory()).size())
+		{
+			for (int i = (other.Inventory()).size(); i < (Inventory()).size(); i++)
+			{
+				delete tempInventory[i];
+				tempInventory[i] = nullptr;
+			}
+		}
 
-		//if ((other.Inventory()).size() < (Inventory()).size())
-		//{
-		//	for (int i = (other.Inventory()).size(); i < (Inventory()).size(); i++)
-		//	{
-		//		delete inventory[i];
-		//		inventory[i] = nullptr;
-		//	}
-		//}
+		for (int i = 0; i < (other.Inventory()).size(); i++)
+		{
+			tempInventory.resize((other.Inventory()).size());
+			tempInventory[i] = new Items{ ((other.Inventory())[i])->ItemName(), ((other.Inventory())[i])->Description(), ((other.Inventory())[i])->Uses() };
+		}
 
-		//for (int i = 0; i < (other.Inventory()).size(); i++)
-		//{
-		//	inventory.resize((other.Inventory()).size());
-		//	*inventory[i] = *other.inventory[i];
-		//}
+		SetInventory(tempInventory);
 
 		if ((other.LootTable()).size() < lootTable.size())
 		{
@@ -52,7 +54,7 @@ const Enemy& Enemy::operator=(const Enemy& other)
 		for (int i = 0; i < (other.LootTable()).size(); i++)
 		{
 			lootTable.resize((other.LootTable()).size());
-			*lootTable[i] = *other.lootTable[i];
+			lootTable[i] =  new Items{ (other.lootTable[i])->ItemName(), (other.lootTable[i])->Description(), (other.lootTable[i])->Uses() };
 		}
 	}
 	return *this;
@@ -83,7 +85,8 @@ void Enemy::LootDrop(Character& _player)
         int ItemDrop = Helper::RandomNumberGenerator(0, bagSize);
 
 		std::vector<Items*> temp = _player.Inventory();
-		(temp).push_back((this->Inventory())[ItemDrop]);
+		Items* addItem = new Items{ (this->LootTable())[ItemDrop]->ItemName(), (this->LootTable())[ItemDrop]->Description(), (this->LootTable())[ItemDrop]->Uses() };
+		(temp).push_back(addItem);
 		_player.SetInventory(temp);
 	}
 }

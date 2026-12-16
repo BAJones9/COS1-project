@@ -42,7 +42,7 @@ const Character& Character::operator=(const Character& other)
 		for (int i = 0; i < (other.Inventory()).size(); i++)
 		{
 			inventory.resize((other.Inventory()).size());
-			*inventory[i] = *other.inventory[i];
+			inventory[i] = new Items{ (other.inventory[i])->ItemName(), (other.inventory[i])->Description(), (other.inventory[i])->Uses()};
 		}
 	}
 	return *this;
@@ -52,7 +52,7 @@ Character::~Character()
 {
 	for (int i = 0; i < inventory.size(); i++)
 	{
-		delete inventory[i];
+		delete inventory[i];		//this is where th error originates
 		inventory[i] = nullptr;
 	}
 	inventory.clear();
