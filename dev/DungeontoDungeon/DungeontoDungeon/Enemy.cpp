@@ -35,11 +35,11 @@ const Enemy& Enemy::operator=(const Enemy& other)
 				tempInventory[i] = nullptr;
 			}
 		}
+		tempInventory.clear();
 
 		for (int i = 0; i < (other.Inventory()).size(); i++)
 		{
-			tempInventory.resize((other.Inventory()).size());
-			tempInventory[i] = new Items{ ((other.Inventory())[i])->ItemName(), ((other.Inventory())[i])->Description(), ((other.Inventory())[i])->Uses() };
+			tempInventory.push_back(new Items{ ((other.Inventory())[i])->ItemName(), ((other.Inventory())[i])->Description(), ((other.Inventory())[i])->Uses() });
 		}
 
 		SetInventory(tempInventory);
@@ -57,8 +57,7 @@ const Enemy& Enemy::operator=(const Enemy& other)
 
 		for (int i = 0; i < (other.LootTable()).size(); i++)
 		{
-			lootTable.resize((other.LootTable()).size());
-			lootTable[i] =  new Items{ (other.lootTable[i])->ItemName(), (other.lootTable[i])->Description(), (other.lootTable[i])->Uses() };
+			lootTable.push_back(new Items{(other.lootTable[i])->ItemName(), (other.lootTable[i])->Description(), (other.lootTable[i])->Uses()});
 		}
 
 		//for (int i = 0; i < tempInventory.size(); i++)
@@ -84,7 +83,27 @@ Enemy::~Enemy()
 std::vector<Items*> Enemy::LootTable() const { return lootTable; }
 
 //setters
-void Enemy::SetLootTable(const std::vector<Items*> _lootTable) {    lootTable = _lootTable;}
+void Enemy::SetLootTable(const std::vector<Items*> _lootTable) 
+{    
+	bool matchPtr = false;
+	for (int i = 0; i < lootTable.size(); i++)
+	{
+		matchPtr = false;
+		for (int j = 0; j < _lootTable.size(); j++)
+		{
+			if (lootTable[i] == _lootTable[j])
+			{
+				matchPtr = true;
+			}
+		}
+		if (!matchPtr)
+		{
+			delete lootTable[i];
+			lootTable[i] = nullptr;
+		}
+	}
+	lootTable = _lootTable;
+}
 
 //methods
 void Enemy::LootDrop(Character& _player)

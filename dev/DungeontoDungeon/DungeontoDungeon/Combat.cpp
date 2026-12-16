@@ -6,8 +6,8 @@ Combat::Combat(std::vector<Enemy> _combatants, Character _player, int _playerTur
 	combatants(_combatants), player(_player), playerTurn(_playerTurn), playerQuit(_playerQuit){}
 
 //getters
-std::vector<Enemy> Combat::Combatants() { return combatants; }
-Character Combat::Player() const { return player; }
+const std::vector<Enemy>& Combat::Combatants() { return combatants; }
+const Character& Combat::Player() const { return player; }
 int Combat::PlayerTurn() const { return playerTurn; }
 bool Combat::PlayerQuit() const { return playerQuit; }
 

@@ -73,7 +73,27 @@ void Character::SetHealth(const int& _health){	health = _health;}
 void Character::SetMaxHealth(const int& _maxHealth){ maxHealth = _maxHealth;}
 void Character::SetAttackPow(const int& _attackPow){	attackPow = _attackPow;}
 void Character::SetInitiative(const int& _initiative){	initiative = _initiative;}
-void Character::SetInventory(const std::vector<Items*> _inventory) { inventory = _inventory; }
+void Character::SetInventory(const std::vector<Items*> _inventory) 
+{ 
+	bool matchPtr = false;
+	for (int i = 0; i < inventory.size(); i++)
+	{
+		matchPtr = false;
+		for (int j = 0; j < _inventory.size(); j++)
+		{
+			if (inventory[i] == _inventory[j])
+			{
+				matchPtr = true;
+			}
+		}
+		if (!matchPtr)
+		{
+			delete inventory[i];
+			inventory[i] = nullptr;
+		}
+	}
+	inventory = _inventory; 
+}
 
 //methods
 void Character::Attack(Character& _victim)	//method is called on the attacker
