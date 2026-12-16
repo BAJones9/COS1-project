@@ -21,6 +21,8 @@ const Enemy& Enemy::operator=(const Enemy& other)
 		SetMaxHealth(other.MaxHealth());
 		SetAttackPow(other.AttackPow());
 		SetInitiative(other.Initiative());
+
+		//I might want to delete the inventory pointers before reassigning
 		
 		// Can I use the Character constructor to make parts of this easier?
 		std::vector<Items*> tempInventory = Inventory();
@@ -42,6 +44,8 @@ const Enemy& Enemy::operator=(const Enemy& other)
 
 		SetInventory(tempInventory);
 
+		
+
 		if ((other.LootTable()).size() < lootTable.size())
 		{
 			for (int i = (other.LootTable()).size(); i < lootTable.size(); i++)
@@ -56,6 +60,13 @@ const Enemy& Enemy::operator=(const Enemy& other)
 			lootTable.resize((other.LootTable()).size());
 			lootTable[i] =  new Items{ (other.lootTable[i])->ItemName(), (other.lootTable[i])->Description(), (other.lootTable[i])->Uses() };
 		}
+
+		//for (int i = 0; i < tempInventory.size(); i++)
+		//{
+		//	delete tempInventory[i];
+		//	tempInventory[i] = nullptr;
+		//}
+
 	}
 	return *this;
 }

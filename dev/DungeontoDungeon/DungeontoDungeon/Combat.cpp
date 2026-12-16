@@ -84,10 +84,10 @@ void Combat::GenerateEnemies(int foes)
 	for (int i = 1; i < foes + 1; i++) //starts at one and ends at plus one to make sure the enemy names start at one instead of zero and the loop still has the right number of iterations
 	{
 		foeName = "Goblin" + std::to_string(i);
-		Items* item1 = new Items{ "Health Potion", "will fill in", 1 };
-		Items* item2 = new Items{ "Health Potion", "will fill in", 1 };
-		Items* item3 = new Items{ "Health Potion", "will fill in", 1 };
-		Items* item4 = new Items{ "Health Potion", "will fill in", 1 };
+		Items* item1 = new Items{ "Health Potion1", "will fill in", 1 };
+		Items* item2 = new Items{ "Health Potion2", "will fill in", 1 };
+		Items* item3 = new Items{ "Health Potion3", "will fill in", 1 };
+		Items* item4 = new Items{ "Health Potion4", "will fill in", 1 };
 		foeInventory = { item1, item2 };
 		foeLootTable = { item3, item4 };
 		combatants.push_back(Enemy{ foeName, foeHP, foeMaxHP, foeAT, foeInitiative, foeInventory, foeLootTable });

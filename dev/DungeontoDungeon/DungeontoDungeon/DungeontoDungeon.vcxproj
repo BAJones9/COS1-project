@@ -144,6 +144,7 @@
     <ClCompile Include="ConsoleColor.cpp" />
     <ClCompile Include="DungeontoDungeon.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="File_Handling.cpp" />
     <ClCompile Include="Items.cpp" />
     <ClCompile Include="Player.cpp" />
   </ItemGroup>
@@ -152,6 +153,7 @@
     <ClInclude Include="Combat.h" />
     <ClInclude Include="ConsoleColor.h" />
     <ClInclude Include="Enemy.h" />
+    <ClInclude Include="File_Handling.h" />
     <ClInclude Include="Helper.h" />
     <ClInclude Include="Items.h" />
     <ClInclude Include="Player.h" />
