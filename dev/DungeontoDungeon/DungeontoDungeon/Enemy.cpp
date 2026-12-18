@@ -16,33 +16,35 @@ const Enemy& Enemy::operator=(const Enemy& other)
 {
 	if (this != &other)
 	{
-		SetName(other.Name());
-		SetHealth(other.Health());
-		SetMaxHealth(other.MaxHealth());
-		SetAttackPow(other.AttackPow());
-		SetInitiative(other.Initiative());
-
-		//I might want to delete the inventory pointers before reassigning
+		Character::operator=(other);
 		
-		// Can I use the Character constructor to make parts of this easier?
-		std::vector<Items*> tempInventory = Inventory();
+		//SetName(other.Name());
+		//SetHealth(other.Health());
+		//SetMaxHealth(other.MaxHealth());
+		//SetAttackPow(other.AttackPow());
+		//SetInitiative(other.Initiative());
 
-		if ((other.Inventory()).size() < (Inventory()).size())
-		{
-			for (int i = (other.Inventory()).size(); i < (Inventory()).size(); i++)
-			{
-				delete tempInventory[i];
-				tempInventory[i] = nullptr;
-			}
-		}
-		tempInventory.clear();
+		////I might want to delete the inventory pointers before reassigning
+		//
+		//// Can I use the Character constructor to make parts of this easier?
+		//std::vector<Items*> tempInventory = Inventory();
 
-		for (int i = 0; i < (other.Inventory()).size(); i++)
-		{
-			tempInventory.push_back(new Items{ ((other.Inventory())[i])->ItemName(), ((other.Inventory())[i])->Description(), ((other.Inventory())[i])->Uses() });
-		}
+		//if ((other.Inventory()).size() < (Inventory()).size())
+		//{
+		//	for (int i = (other.Inventory()).size(); i < (Inventory()).size(); i++)
+		//	{
+		//		delete tempInventory[i];
+		//		tempInventory[i] = nullptr;
+		//	}
+		//}
+		//tempInventory.clear();
 
-		SetInventory(tempInventory);
+		//for (int i = 0; i < (other.Inventory()).size(); i++)
+		//{
+		//	tempInventory.push_back(new Items{ ((other.Inventory())[i])->ItemName(), ((other.Inventory())[i])->Description(), ((other.Inventory())[i])->Uses() });
+		//}
+
+		//SetInventory(tempInventory);
 
 		
 

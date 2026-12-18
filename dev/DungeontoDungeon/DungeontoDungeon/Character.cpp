@@ -30,20 +30,40 @@ const Character& Character::operator=(const Character& other)
 		initiative = other.initiative;
 		maxHealth = other.maxHealth;
 
-		if ((other.Inventory()).size() < inventory.size())
+		//if ((other.Inventory()).size() < inventory.size())
+		//{
+		//	for (int i = (other.Inventory()).size(); i < inventory.size(); i++)
+		//	{
+		//		delete inventory[i];
+		//		inventory[i] = nullptr;
+		//	}
+		//}
+
+		//for (int i = 0; i < (other.Inventory()).size(); i++)
+		//{
+		//	inventory.resize((other.Inventory()).size());
+		//	inventory[i] = new Items{ (other.inventory[i])->ItemName(), (other.inventory[i])->Description(), (other.inventory[i])->Uses()};
+		//}
+
+		std::vector<Items*> tempInventory = Inventory();
+
+
+		if ((other.Inventory()).size() < (Inventory()).size())
 		{
-			for (int i = (other.Inventory()).size(); i < inventory.size(); i++)
+			for (int i = (other.Inventory()).size(); i < (Inventory()).size(); i++)
 			{
-				delete inventory[i];
-				inventory[i] = nullptr;
+				delete tempInventory[i];
+				tempInventory[i] = nullptr;
 			}
 		}
+		tempInventory.clear();
 
 		for (int i = 0; i < (other.Inventory()).size(); i++)
 		{
-			inventory.resize((other.Inventory()).size());
-			inventory[i] = new Items{ (other.inventory[i])->ItemName(), (other.inventory[i])->Description(), (other.inventory[i])->Uses()};
+			tempInventory.push_back(new Items{ ((other.Inventory())[i])->ItemName(), ((other.Inventory())[i])->Description(), ((other.Inventory())[i])->Uses() });
 		}
+
+		SetInventory(tempInventory);
 	}
 	return *this;
 }
