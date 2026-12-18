@@ -19,24 +19,32 @@ const Enemy& Enemy::operator=(const Enemy& other)
 		SetName(other.Name());
 		SetHealth(other.Health());
 		SetMaxHealth(other.MaxHealth());
-		SetAttackPow(other.MaxHealth());
+		SetAttackPow(other.AttackPow());
 		SetInitiative(other.Initiative());
+
+		//I might want to delete the inventory pointers before reassigning
 		
+		// Can I use the Character constructor to make parts of this easier?
+		std::vector<Items*> tempInventory = Inventory();
 
-		//if ((other.Inventory()).size() < (Inventory()).size())
-		//{
-		//	for (int i = (other.Inventory()).size(); i < (Inventory()).size(); i++)
-		//	{
-		//		delete inventory[i];
-		//		inventory[i] = nullptr;
-		//	}
-		//}
+		if ((other.Inventory()).size() < (Inventory()).size())
+		{
+			for (int i = (other.Inventory()).size(); i < (Inventory()).size(); i++)
+			{
+				delete tempInventory[i];
+				tempInventory[i] = nullptr;
+			}
+		}
+		tempInventory.clear();
 
-		//for (int i = 0; i < (other.Inventory()).size(); i++)
-		//{
-		//	inventory.resize((other.Inventory()).size());
-		//	*inventory[i] = *other.inventory[i];
-		//}
+		for (int i = 0; i < (other.Inventory()).size(); i++)
+		{
+			tempInventory.push_back(new Items{ ((other.Inventory())[i])->ItemName(), ((other.Inventory())[i])->Description(), ((other.Inventory())[i])->Uses() });
+		}
+
+		SetInventory(tempInventory);
+
+		
 
 		if ((other.LootTable()).size() < lootTable.size())
 		{
@@ -49,9 +57,15 @@ const Enemy& Enemy::operator=(const Enemy& other)
 
 		for (int i = 0; i < (other.LootTable()).size(); i++)
 		{
-			lootTable.resize((other.LootTable()).size());
-			*lootTable[i] = *other.lootTable[i];
+			lootTable.push_back(new Items{(other.lootTable[i])->ItemName(), (other.lootTable[i])->Description(), (other.lootTable[i])->Uses()});
 		}
+
+		//for (int i = 0; i < tempInventory.size(); i++)
+		//{
+		//	delete tempInventory[i];
+		//	tempInventory[i] = nullptr;
+		//}
+
 	}
 	return *this;
 }
@@ -69,7 +83,27 @@ Enemy::~Enemy()
 std::vector<Items*> Enemy::LootTable() const { return lootTable; }
 
 //setters
-void Enemy::SetLootTable(const std::vector<Items*> _lootTable) {    lootTable = _lootTable;}
+void Enemy::SetLootTable(const std::vector<Items*> _lootTable) 
+{    
+	bool matchPtr = false;
+	for (int i = 0; i < lootTable.size(); i++)
+	{
+		matchPtr = false;
+		for (int j = 0; j < _lootTable.size(); j++)
+		{
+			if (lootTable[i] == _lootTable[j])
+			{
+				matchPtr = true;
+			}
+		}
+		if (!matchPtr)
+		{
+			delete lootTable[i];
+			lootTable[i] = nullptr;
+		}
+	}
+	lootTable = _lootTable;
+}
 
 //methods
 void Enemy::LootDrop(Character& _player)
@@ -80,8 +114,9 @@ void Enemy::LootDrop(Character& _player)
 
         int ItemDrop = Helper::RandomNumberGenerator(0, bagSize);
 
-        (_player.Inventory()).push_back((this->Inventory())[ItemDrop]);
-
-
-    }
+		std::vector<Items*> temp = _player.Inventory();
+		Items* addItem = new Items{ (this->LootTable())[ItemDrop]->ItemName(), (this->LootTable())[ItemDrop]->Description(), (this->LootTable())[ItemDrop]->Uses() };
+		(temp).push_back(addItem);
+		_player.SetInventory(temp);
+	}
 }

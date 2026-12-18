@@ -10,8 +10,8 @@ public:
 	Combat(std::vector<Enemy> _combatants, Character player, int playerTurn = 0, bool _playerQuit = false);
 
 	//getters
-	std::vector<Enemy> Combatants();
-	Character Player() const;
+	const std::vector<Enemy>& Combatants();
+	const Character& Player() const;
 	int PlayerTurn() const;
 	bool PlayerQuit() const;
 
