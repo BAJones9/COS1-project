@@ -9,4 +9,4 @@ Bug fixes
 I fixed the memory leaks created by the lootTable and inventory member variables and deleted unneeded pointers from setters for those variables. I also altered the assignment operator for both by using push_back() to add to the vector the items in the setting variable instead of using resize to change the size of the vector
 
 Usability updates
-I took out the SavePlayer and Loadplayer methods for until I have actually added those features. Right now they are only comments. I made it so EndMessage() features the users custome made player name. I made a lot of the output more readable and appealing to the eye.
+I took out the SavePlayer and Loadplayer methods for until I have actually added those features. Right now they are only comments. I made it so EndMessage() features the users custom made player name. I made a lot of the output more readable and appealing to the eye.
