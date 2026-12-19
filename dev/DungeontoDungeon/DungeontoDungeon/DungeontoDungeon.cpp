@@ -5,6 +5,14 @@
 #include "Combat.h"
 #include "Helper.h"
 
+enum MainMenuOptions
+{
+	CREATE_CHARACTER = 1,
+	//LOAD_PLAYER,
+	START_COMBAT,
+	EXIT
+};
+
 int main()
 {
 	// include memory leak detection ( needs to be at top of main )
@@ -18,41 +26,39 @@ int main()
 	bool endloop = false;
 	std::string userInput;
 	Character player;
-	int minChoice = 1;
-	int maxChoice = 4;
+	int minChoice = CREATE_CHARACTER;
+	int maxChoice = EXIT;
 	std::vector<Enemy> combatants;
 	int choice;
 
 	while (!endloop)
 	{
 		std::cout << "Player: " << player.Name() << "\n";
-		std::cout << "1) Create a player\n2) Load Player\n3) Start playing: Enter the Gauntlet\n4) Exit\n\nPlease type in a number designating the option you would like to choose (" << minChoice << " - " << maxChoice << ")\t";
-		//std::getline(std::cin, userInput);
+		std::cout << CREATE_CHARACTER << ") Create a player\n" << //2) Load Player\n
+			START_COMBAT << ") Start playing : Enter the Gauntlet\n" << 
+			EXIT << ") Exit\n\nPlease type in a number designating the option you would like to choose(" << minChoice << " - " << maxChoice << ")\t";
 		choice = Helper::GetMenuChoice(minChoice, maxChoice);
 		std::cout << "\n";
-
-		//try
-		//{
 			
 			switch (choice)
 			{
-			case 1:
+			case CREATE_CHARACTER:
 				//std::cout << "1 create player\n";
 				player.CreateCharacter();
 				break;
-			case 2:
-				std::cout << "2 load player\n";
-				//place for the load player method
-				break;
-			case 3:
+			//case LOAD_PLAYER:
+			//	std::cout << "2 load player\n";
+			//	//place for the load player method
+			//	break;
+			case START_COMBAT:
 			{
 				std::cout << "Starting Combat in the Gauntlet\n\n";
 				Combat combat1{ combatants, player };	//created here so it is only created when needed
 				combat1.StartCombat();
 				break;
 			}
-			case 4:
-				std::cout << "4 exit\n";
+			case EXIT:
+				std::cout << "Exiting Game\n";
 				//place any methods that need to be done before 
 				endloop = true;	//ends loop and exits the program
 				break;
@@ -63,25 +69,7 @@ int main()
 				break;
 			}
 			std::cout << "\n";
-			
-		//}
-		//catch (const std::invalid_argument&)
-		//{
-		//	std::cout << "Please type in a number between " << minChoice << " and " << maxChoice << "\n";
-		//}
-		//catch (const std::out_of_range&)
-		//{
-		//	std::cout << "That number is too large for this menu";
-		//}
-		//catch (...)
-		//{
-		//	std::cout << "Error occured\n";
-		//}
-
-
-
-
-
+		
 	}
 
 
