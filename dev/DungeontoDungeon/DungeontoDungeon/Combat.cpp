@@ -23,7 +23,7 @@ enum MenuOptions		//enum created to organize player choices in the startcombat m
 	START_MENU = 0,	//starts the menu so I can referense this for the beginning of the menu plus 1
 	ATTACK = 1,
 	INVENTORY,
-	SAVE_PLAYER,
+	//SAVE_PLAYER,
 	QUIT
 };
 
@@ -84,10 +84,10 @@ void Combat::GenerateEnemies(int foes)
 	for (int i = 1; i < foes + 1; i++) //starts at one and ends at plus one to make sure the enemy names start at one instead of zero and the loop still has the right number of iterations
 	{
 		foeName = "Goblin" + std::to_string(i);
-		Items* item1 = new Items{ "Health Potion1", "will fill in", 1 };
-		Items* item2 = new Items{ "Health Potion2", "will fill in", 1 };
-		Items* item3 = new Items{ "Health Potion3", "will fill in", 1 };
-		Items* item4 = new Items{ "Health Potion4", "will fill in", 1 };
+		Items* item1 = new Items{ "Health Potion", "will fill in", 1 };
+		Items* item2 = new Items{ "Health Potion", "will fill in", 1 };
+		Items* item3 = new Items{ "Health Potion", "will fill in", 1 };
+		Items* item4 = new Items{ "Health Potion", "will fill in", 1 };
 		foeInventory = { item1, item2 };
 		foeLootTable = { item3, item4 };
 		combatants.push_back(Enemy{ foeName, foeHP, foeMaxHP, foeAT, foeInitiative, foeInventory, foeLootTable });
@@ -104,7 +104,7 @@ int Combat::Targeting() const
 	{
 		std::cout << i + 1 << ") " << combatants[i].Name() << "\n";
 	}
-	int menuMin = 1;
+	int menuMin = START_MENU + 1;
 	int target;
 
 	std::cout << "Who would you like to target? (1 - " << combatants.size() << ")\t";
@@ -158,7 +158,7 @@ void Combat::CombatMenu()
 	
 	PrintPlayerAndEnemies();
 
-	std::cout << "Combat Options\n" << ATTACK << ")Attack\n" << INVENTORY << ")Inventory\n" << SAVE_PLAYER << ")Save Player\n"
+	std::cout << "Combat Options\n" << ATTACK << ")Attack\n" << INVENTORY << ")Inventory\n"		//<< SAVE_PLAYER << ")Save Player\n"
 		<< QUIT << ")Quit\n\nWhat would you like to do? ("
 		<< menuMin << " - " << menuMax << ")\t"; //using enum in combat menu choices to make it more adaptable later
 	unsigned int userInput = Helper::GetMenuChoice(menuMin, menuMax);
@@ -174,10 +174,10 @@ void Combat::CombatMenu()
 	case INVENTORY:
 		player.PrintInventory();
 		break;
-	case SAVE_PLAYER:	//Save Player
-		//saves player
-		std::cout << "save player\n";
-		break;
+	//case SAVE_PLAYER:	//Save Player		//commented out until the save and load option are added later on
+	//	//saves player
+	//	std::cout << "save player\n";
+	//	break;
 	case QUIT: //quits combat
 		SetPlayerQuit(true);
 		break;
@@ -193,15 +193,15 @@ void Combat::EndGameMessage()
 {
 	if (player.Health() == 0)
 	{
-		std::cout << "\nplayer was defeated\n";
+		std::cout << "\n" << player.Name() << " was defeated\n";
 	}
 	else if (combatants.empty() == true)
 	{
-		std::cout << "\nYou win!! All enemies have been defeated.\n";
+		std::cout << "\n" << player.Name() << " Won!! All enemies have been defeated.\n";
 	}
 	else if (PlayerQuit())
 	{
-		std::cout << "\nQuit game\n";
+		std::cout << "\n" << player.Name() << " quit the game\n";
 	}
 	Helper::PauseAndClearConosle();
 }

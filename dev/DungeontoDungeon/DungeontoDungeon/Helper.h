@@ -185,7 +185,6 @@ namespace Helper
 
 		do
 		{
-			//std::cout << "Which option would you like to select?";
 			try
 			{
 			std::size_t processedCharacters = 0;
@@ -193,12 +192,11 @@ namespace Helper
 			userInput = stoi(userStrInput, &processedCharacters);
 			if (processedCharacters != userStrInput.length())
 			{
-				std::cout << "Please enter numbers only (" << _min << " - " << _max << ")\n";
+				std::cout << "Please enter numbers only (" << _min << " - " << _max << ")\t";
 				continue;
 			}
 			if (userInput < _min or userInput > _max)
-				std::cout << "That input was not within range of (" << _min << " - " << _max << "), Please select again ";
-			//ClearInputBuffer();
+				std::cout << "That input was not within range of (" << _min << " - " << _max << "), Please select again\t";
 			if (userInput >= _min and userInput <= _max)
 			{
 				endLoop = true;
