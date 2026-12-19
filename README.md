@@ -41,4 +41,12 @@ o Overview: I changed the check for dead method to adjust the player turn after 
 
 ### Week 4
 
-My final stand up...
+o   Overview: I was able to fix many memory leaks created by the inventory and lootTable member variables. I also corrected the assignment operator for the Character and enemy class
+
+o   Project Wrap-up: I commented out the save and load players options because the methods were not created. I corrected the enemy class assignment operator to use the character class assignment operator instead of using similar code inside the assignment operator. I made an enum for the main menu to make it more adaptable to changes. I cleaned up more of the console output to make it more readable.
+
+o   Challenges: I had a lot of trouble figuring out how to fix the memory leaks created throughout my program. I was able to fix these issues by asking for help from the instructor and asking her for helpful resources that could help me figure out how to fix memory leaks.
+
+o   Biggest Takeaway: I think I learned a lot about my own workflow and how much I can get done at a time. I think this project also made me realize how the amount of sleep affects my workflow. I might have more time to work if I don’t sleep as much but I work much slower when I’m exhausted. I also learned more about how to handle pointers and dynamic memory
+
+o   Future development: I do plan to continue with this project and there are multiple features I would like to add. This includes saving the current instance of combat, saving player stats, loading player stats and instances of combat, spells and mana, more items, item usage in combat, leveling up, implementing randomization into damage calculations and turn order, consecutive battles with varying enemies, and rests between battles to restore some of the player’s stats.
